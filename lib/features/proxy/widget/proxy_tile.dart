@@ -20,6 +20,7 @@ import 'package:hiddify/features/proxy/widget/upload_speed.dart';
 import 'package:hiddify/gen/assets.gen.dart';
 import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
 import 'package:hiddify/utils/custom_loggers.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -214,12 +215,30 @@ class ProxyTile extends HookConsumerWidget with PresLogger {
         ),
       ),
       selected: selected,
-      selectedTileColor: theme.colorScheme.primaryContainer,
+      selectedTileColor: PlatformUtils.isWindows ? Colors.transparent : theme.colorScheme.primaryContainer,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       onTap: onTap,
       onLongPress: () async => await ref.read(dialogNotifierProvider.notifier).showProxyInfo(outboundInfo: proxy),
       horizontalTitleGap: 4,
     );
-    return _Quiet(quiet: quiet, child: tile);
+    final Widget surface = PlatformUtils.isWindows
+        ? Material(
+            color: selected
+                ? theme.colorScheme.primaryContainer.withValues(alpha: .78)
+                : theme.colorScheme.surfaceContainerLow.withValues(alpha: .72),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: BorderSide(
+                color: selected
+                    ? theme.colorScheme.primary.withValues(alpha: .34)
+                    : theme.colorScheme.outlineVariant.withValues(alpha: .34),
+              ),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: tile,
+          )
+        : tile;
+    return _Quiet(quiet: quiet, child: surface);
   }
 
   Widget _ping(
