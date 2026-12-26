@@ -40,7 +40,7 @@ class AppTheme {
       scaffoldBackgroundColor: PlatformUtils.isWindows ? scheme.surface : mode.trueBlack ? Colors.black : scheme.surface,
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
-      extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.light},
+      extensions: <ThemeExtension<dynamic>>{PlatformUtils.isWindows ? ConnectionButtonTheme.salmonify : ConnectionButtonTheme.light},
     );
   }
 
