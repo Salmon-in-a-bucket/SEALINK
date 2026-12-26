@@ -60,7 +60,7 @@ class SettingsPage extends HookConsumerWidget {
     // );
 
     final settingsList = ListView(
-      padding: PlatformUtils.isWindows ? const EdgeInsets.symmetric(vertical: 16, horizontal: 12) : EdgeInsets.zero,
+      padding: PlatformUtils.isWindows ? const EdgeInsets.symmetric(vertical: 16, horizontal: 12) : null,
       children: [
           // TipCard(message: t.settings.experimentalMsg),
           SettingsSection(
@@ -226,7 +226,6 @@ class SettingsPage extends HookConsumerWidget {
               ),
             )
           : settingsList,
-      ),
     );
   }
 }
