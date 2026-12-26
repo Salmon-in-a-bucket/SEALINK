@@ -115,16 +115,14 @@ Name: "{userstartup}\{{DISPLAY_NAME}}"; Filename: "{app}\{{EXECUTABLE_NAME}}"; P
 Root: HKCU; Subkey: "Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers"; ValueName: "{app}\{{EXECUTABLE_NAME}}"; ValueType: none; Flags: deletevalue dontcreatekey noerror
 Root: HKLM; Subkey: "Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers"; ValueName: "{app}\{{EXECUTABLE_NAME}}"; ValueType: none; Flags: deletevalue dontcreatekey noerror
 
-; "Open with" Hiddify for .ovpn (OpenVPN), .conf (WireGuard) and .zip files: Explorer starts
-; Hiddify.exe with the file's path, and the app asks before adding it as a profile
-; (windows/runner/opened_files.cpp). Only offered, never made the default: .conf and .zip belong to
-; many programs, and an OpenVPN client may own .ovpn. The user makes Hiddify the default in Explorer.
-Root: HKA; Subkey: "Software\Classes\Hiddify.Profile"; ValueType: string; ValueName: ""; ValueData: "Hiddify profile"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\Hiddify.Profile\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{{EXECUTABLE_NAME}},0"
-Root: HKA; Subkey: "Software\Classes\Hiddify.Profile\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{{EXECUTABLE_NAME}}"" ""%1"""
-Root: HKA; Subkey: "Software\Classes\.ovpn\OpenWithProgids"; ValueType: string; ValueName: "Hiddify.Profile"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\.conf\OpenWithProgids"; ValueType: string; ValueName: "Hiddify.Profile"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\.zip\OpenWithProgids"; ValueType: string; ValueName: "Hiddify.Profile"; ValueData: ""; Flags: uninsdeletevalue
+; "Open with" SALMONIFY for supported profile files. Only offered, never made the default:
+; .conf and .zip belong to many programs, and an OpenVPN client may own .ovpn.
+Root: HKA; Subkey: "Software\Classes\SALMONIFY.Profile"; ValueType: string; ValueName: ""; ValueData: "SALMONIFY profile"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SALMONIFY.Profile\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{{EXECUTABLE_NAME}},0"
+Root: HKA; Subkey: "Software\Classes\SALMONIFY.Profile\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{{EXECUTABLE_NAME}}"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\.ovpn\OpenWithProgids"; ValueType: string; ValueName: "SALMONIFY.Profile"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.conf\OpenWithProgids"; ValueType: string; ValueName: "SALMONIFY.Profile"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.zip\OpenWithProgids"; ValueType: string; ValueName: "SALMONIFY.Profile"; ValueData: ""; Flags: uninsdeletevalue
 
 [Run]
 ; shellexec: the app starts through ShellExecuteEx, as from Explorer. Should the app still need
@@ -140,8 +138,6 @@ Filename: "{app}\HiddifyCore.exe"; Parameters: "admin_bgservice killswitch relea
 Filename: "{app}\HiddifyCli.exe"; Parameters: "admin_bgservice killswitch release"; Flags: runhidden waituntilterminated skipifdoesntexist; RunOnceId: "KillSwitchReleaseCli"
 
 [UninstallDelete]
-Type: filesandordirs; Name: "{userappdata}\Hiddify"
-
 [Code]
 // Stop/remove services via the Service Control Manager API.
 // Do not shell out to net.exe / taskkill.exe / sc.exe — those command lines match
@@ -266,10 +262,25 @@ begin
 end;
 
 function InitializeSetup(): Boolean;
+var
+  ExistingImagePath: string;
 begin
-  // Current elevated core service — stop only so binaries can be replaced on upgrade.
-  StopServiceByName('HiddifyAdminBG', False);
-  // Legacy name from older builds — stop and remove if still present.
-  StopServiceByName('HiddifyTunnelService', True);
   Result := True;
+  // The upstream core currently has one machine-wide Windows service identity and one
+  // ProgramData ownership marker. Do not let a first-time SALMONIFY install replace a
+  // Hiddify service. An update is allowed only when the marker proves this exact install
+  // directory already owns the service.
+  if RegQueryStringValue(HKLM, 'SYSTEM\CurrentControlSet\Services\HiddifyAdminBG', 'ImagePath', ExistingImagePath) then
+  begin
+    if not ServiceRunsFromApp('HiddifyAdminBG') then
+    begin
+      MsgBox(
+        'A Hiddify-based VPN service is already installed for a different application folder. ' +
+        'This build cannot safely share that machine-wide service. Remove the other installation ' +
+        'before installing SALMONIFY, or keep using the existing application.',
+        mbError, MB_OK
+      );
+      Result := False;
+    end;
+  end;
 end;
