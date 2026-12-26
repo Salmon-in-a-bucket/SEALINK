@@ -146,18 +146,11 @@ class AboutPage extends HookConsumerWidget {
                 },
               ),
               ListTile(
-                title: Text(t.pages.about.sourceCode),
+                title: const Text('Моё био'),
+                subtitle: const Text('Личные ссылки и профили'),
                 trailing: const Icon(Icons.open_in_new_rounded),
                 onTap: () async {
-                  await UriUtils.tryLaunch(Uri.parse(Constants.githubUrl));
-                },
-              ),
-              ListTile(
-                title: const Text('GitHub проекта'),
-                subtitle: const Text('Исходный код и обновления SALMONIFY'),
-                trailing: const Icon(Icons.open_in_new_rounded),
-                onTap: () async {
-                  await UriUtils.tryLaunch(Uri.parse(Constants.githubUrl));
+                  await UriUtils.tryLaunch(Uri.parse(Constants.websiteUrl));
                 },
               ),
               ListTile(
