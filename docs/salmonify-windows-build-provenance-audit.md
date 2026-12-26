@@ -1,42 +1,36 @@
 # SALMONIFY Windows build-input and core provenance audit
 
-Status: static workflow and build-script audit. No Windows installer or core binary was executed or inspected in this audit.
+Status: the Windows preview now downloads a versioned core release asset and verifies its SHA-256 before extraction. Source-to-binary attestation and Windows runtime validation remain outstanding.
 
-## Finding: the Windows preview does not build its core from the pinned submodule
+## Windows preview input pin
 
-The repository pins `hiddify-core` as a Git submodule at commit `ee3bb22b663f6c665ed961e4c03bd2ed3a6019b2`. However, the Windows CI path does not compile the Windows core from that checkout.
+The Windows build uses:
 
-The current path is:
+- Core release: `hiddify-core v6.2.1`
+- Asset: `hiddify-lib-windows-amd64.tar.gz`
+- Release URL: `https://github.com/hiddify/hiddify-core/releases/download/v6.2.1/hiddify-lib-windows-amd64.tar.gz`
+- Published SHA-256: `ac8a029bc76f9b753e758e910ea4e7e485b98aa1cd6b63e253b359449d32636f`
 
-1. `.github/workflows/salmonify-windows-check.yml` sets `CHANNEL=dev` for the `windows-build` job.
-2. `.github/actions/setup-flutter/action.yml` runs `make windows-prepare`.
-3. `windows-prepare` depends on `windows-libs`.
-4. `Makefile` sets `CORE_URL` to `https://github.com/hiddify/hiddify-core/releases/download/draft` whenever `CHANNEL` is not `prod`.
-5. `windows-libs` downloads `hiddify-lib-windows-amd64.tar.gz` from that moving `draft` release and extracts it into `hiddify-core/bin`.
+The `windows-libs` Make target downloads the asset to a temporary file, verifies it with `sha256sum -c`, and only then extracts it. A changed or corrupted asset fails the build rather than silently changing the packaged core. The digest is stored next to the versioned URL in the Makefile and must be updated deliberately when `core.version` changes.
 
-The configured `core.version=6.2.1` in `dependencies.properties` is used in the production branch of the Makefile URL, but it does not pin the core archive used by the current dev preview workflow.
+## Remaining provenance limitation
 
-## Why this matters
+The repository also pins `hiddify-core` as a Git submodule at commit `ee3bb22b663f6c665ed961e4c03bd2ed3a6019b2`. The Windows preview consumes the published v6.2.1 binary asset, not a binary built from that submodule checkout.
 
-- The source-level service audit describes the pinned submodule source, not necessarily the exact core binary embedded in the current Windows preview.
-- A moving `draft` asset can change without a commit in SEALINK. Re-running the same app commit may therefore package a different core binary.
-- The current preview is not fully reproducible from its Git commit alone.
-- The core service identities, data paths and control endpoint must be audited against the exact source revision used to build the downloaded archive before making any installation or coexistence claim.
+The checksum makes the downloaded Windows asset reproducible and verifiable, but it does not by itself prove which source commit produced that binary. Therefore:
 
-This is an additional release blocker. It does not invalidate the static findings about the pinned source; it limits what those findings prove about the packaged binary.
+- the static service-isolation review of the pinned submodule is not yet a source-to-binary audit of the packaged v6.2.1 library;
+- a release asset could be replaced only by changing its digest in a reviewed repository commit, which makes the change visible in code review;
+- the source commit/build provenance for the published v6.2.1 binary still needs to be established before making a claim that the exact packaged binary matches the reviewed source.
 
-## Required changes before a production installer
+## Required follow-up before a production installer
 
-1. Choose and pin an exact core source commit and build the Windows core artifact from that source, or consume an immutable, verified release asset with a recorded checksum and provenance.
-2. Make the Windows build record the core source commit, artifact URL, version and SHA-256 in its build summary and release metadata.
-3. Ensure the source used for the service-isolation review is exactly the source used to produce the packaged core binaries.
-4. Keep the app and core changes coordinated. Do not patch only the service name or installer metadata: service identity, service executable directory, protected ProgramData state, local control endpoint and lifecycle ownership must agree.
-5. Add CI checks that fail if a production build resolves a mutable `draft` asset or if the packaged core provenance is missing.
-6. Only after provenance is deterministic should the dedicated SALMONIFY service-isolation implementation and its Windows lifecycle integration tests proceed.
+1. Establish the exact source commit and build process used for the v6.2.1 Windows library, or build the library from a reviewed, pinned source commit.
+2. Keep the asset URL and SHA-256 pinned together; update both only as a reviewed dependency change.
+3. Record the core version, URL and verified digest in the Windows workflow summary and release metadata.
+4. Review the exact core source corresponding to the packaged binary for Windows service identity, data ownership, endpoint and lifecycle behavior.
+5. Complete install, upgrade, repair and uninstall tests on Windows before enabling the installer.
 
 ## Current decision
 
-- Do not use the current moving `draft` core asset as the basis for a production installer.
-- Do not claim that the pinned-source service audit proves the runtime binary is isolated.
-- Do not enable the upstream Inno Setup template for SALMONIFY.
-- Continue to label the existing artifact as an unsigned portable preview, not a production installer.
+The Windows preview no longer depends on the moving `draft` release asset. It still produces an unsigned portable ZIP, not the requested installer. The core binary's source provenance, Windows lifecycle integration and actual Windows runtime behavior remain unverified.
