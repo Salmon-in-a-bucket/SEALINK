@@ -108,12 +108,31 @@ class AboutPage extends HookConsumerWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Assets.images.logo.svg(width: 64, height: 64),
+                  if (PlatformUtils.isWindows)
+                    Container(
+                      width: 64,
+                      height: 64,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.primaryContainer,
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      alignment: Alignment.center,
+                      child: Icon(
+                        Icons.water_drop_rounded,
+                        size: 36,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    )
+                  else
+                    Assets.images.logo.svg(width: 64, height: 64),
                   const Gap(16),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(t.common.appTitle, style: Theme.of(context).textTheme.titleLarge),
+                      Text(
+                        PlatformUtils.isWindows ? "SALMONIFY" : t.common.appTitle,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
                       const Gap(4),
                       Text("${t.common.version} ${appInfo.presentVersion}"),
                       const Gap(2),
