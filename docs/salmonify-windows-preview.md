@@ -74,7 +74,7 @@ The preview workflow validates the portable ZIP only. The separate general Windo
 
 ## Build-input provenance audit
 
-The Windows preview currently downloads a moving Hiddify core `draft` archive instead of building from the pinned submodule. This means the pinned-source service review is not yet proof of the packaged binary's behavior. See [the Windows build-input and core provenance audit](salmonify-windows-build-provenance-audit.md) before treating the preview as a production candidate.
+The Windows preview now downloads the versioned Hiddify core `v6.2.1` asset and verifies its SHA-256 before extraction. This removes the moving `draft` dependency, but does not yet establish source-to-binary provenance. See [the Windows build-input and core provenance audit](salmonify-windows-build-provenance-audit.md) before treating the preview as a production candidate.
 
 ## Windows identity audit
 
