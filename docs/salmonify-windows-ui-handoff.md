@@ -6,7 +6,7 @@ Start this queue only after the current GitHub Actions CI run has completed. Con
 - Retain the original Hiddify logo artwork; adapt product naming/wordmark to SALMONIFY. Do not invent a replacement fish logo.
 - Use the supplied bio background with restrained blur and dark forest-green overlay.
 - Use Chappy-inspired glass surfaces: translucent graphite/green panels, consistent radii, subtle borders, mint accents, restrained shadows.
-- Project link in About must point to https://github.com/Salmon-in-a-bucket/SEALINK. Do not link to an upstream Telegram channel.
+- The personal website tile in About must point to https://salmon-in-a-bucket.github.io/. Keep the SALMONIFY repository URL separate for developer/project references; do not confuse it with the personal Bio site.
 - Preserve upstream legal notices, privacy/terms attribution, protocol behavior, VPN functionality, and non-Windows platform appearance unless a change is explicitly Windows-only.
 
 ## Ordered stages
@@ -16,6 +16,7 @@ Start this queue only after the current GitHub Actions CI run has completed. Con
 - Keep tray states distinguishable: idle, connecting, connected VPN/proxy/system proxy/router, disconnected/error.
 - Check window title, taskbar icon, About wordmark, installer metadata, Start Menu shortcut, and uninstall entry.
 - Remove stale upstream product links from SALMONIFY-specific navigation while retaining upstream attribution and legal references.
+- The Windows title bar must use the original Hiddify logo asset beside the SALMONIFY wordmark; do not substitute a text monogram.
 
 ### 2. Application shell
 - Refine Windows navigation rail, title bar, page padding, responsive breakpoints, and resizing.
@@ -36,7 +37,8 @@ Start this queue only after the current GitHub Actions CI run has completed. Con
 - Verify localization and long Russian strings.
 
 ### 5. About, help, and polish
-- Keep the SALMONIFY GitHub repository as the project link.
+- Keep the personal Bio site at https://salmon-in-a-bucket.github.io/ as the personal link.
+- Keep the SALMONIFY repository as a separate developer/project reference where appropriate.
 - Retain Hiddify Next upstream attribution and required license notices.
 - Align dialogs, snackbars, tooltips, menus, empty states, loading and error states.
 - Do not alter unrelated upstream reporting mechanisms without auditing them.
