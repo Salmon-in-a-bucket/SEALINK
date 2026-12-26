@@ -74,7 +74,7 @@ class WindowNotifier extends _$WindowNotifier with AppLogger {
         size: size,
         center: !isWindowVisible,
         minimumSize: minimumWindowSize,
-        titleBarStyle: PlatformUtils.isWindows ? TitleBarStyle.hidden : TitleBarStyle.normal,
+        titleBarStyle: PlatformUtils.isWindows ? TitleBarStyle.hidden : null,
       ),
     );
     if (isWindowVisible) {
