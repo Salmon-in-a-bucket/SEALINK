@@ -20,6 +20,7 @@ import 'package:hiddify/features/window/notifier/window_notifier.dart';
 import 'package:hiddify/gen/assets.gen.dart';
 import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
 import 'package:hiddify/singbox/model/singbox_config_enum.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -389,7 +390,8 @@ class SystemTrayNotifier extends _$SystemTrayNotifier with TrayListener, AppLogg
     required DesktopBadgeStatus badge,
     required String mode,
   }) {
-    final r = "${Constants.appName} - ${connection.present(t)}";
+    final appName = PlatformUtils.isWindows ? "SALMONIFY" : Constants.appName;
+    final r = "$appName - ${connection.present(t)}";
     if (badge == DesktopBadgeStatus.ok) {
       return '$r ($mode) : ${urlTestDelay}ms';
     }
