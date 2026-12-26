@@ -329,3 +329,13 @@ the submodule with `make build-ios-libs`.
   match between Dart, Kotlin, Swift and Go.
 - A platform change is verified on that platform, and on Android plus one desktop platform when it
   touches shared code.
+
+
+## SALMONIFY on Windows
+
+Windows uses the SALMONIFY forest-and-mint color scheme from
+`lib/core/theme/salmonify_color_schemes.dart`. The app selects it in `AppTheme` only when
+`PlatformUtils.isWindows` is true; Android still uses its dynamic system palette, and other
+platforms retain their existing system or fallback colors. The connection button reads its idle
+and connected colors from `ConnectionButtonTheme`, so the Windows-specific accent follows the
+same palette without changing the connection state machine or the core's behavior.

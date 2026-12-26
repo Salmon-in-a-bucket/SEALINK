@@ -11,6 +11,12 @@ class ConnectionButtonTheme extends ThemeExtension<ConnectionButtonTheme> {
     connectedColor: Color(0xFF44a334),
   );
 
+  /// SALMONIFY's Windows connect button: forest green at rest, mint when connected.
+  static const ConnectionButtonTheme salmonify = ConnectionButtonTheme(
+    idleColor: Color(0xFF315B47),
+    connectedColor: Color(0xFF91DDB3),
+  );
+
   @override
   ThemeExtension<ConnectionButtonTheme> copyWith({Color? idleColor, Color? connectedColor}) => ConnectionButtonTheme(
     idleColor: idleColor ?? this.idleColor,

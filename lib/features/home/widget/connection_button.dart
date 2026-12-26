@@ -58,6 +58,8 @@ class ConnectionButton extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final buttonTheme = theme.extension<ConnectionButtonTheme>() ?? ConnectionButtonTheme.light;
     final t = ref.watch(translationsProvider).requireValue;
     final status = ref.watch(connectionNotifierProvider);
     final look = _held(_lookOf(status));
@@ -102,7 +104,6 @@ class ConnectionButton extends HookConsumerWidget {
     final degraded = look == _Look.connected && (health?.degraded ?? false);
     final hopPending = look == _Look.connected && (health?.hopPending ?? false);
 
-    const buttonTheme = ConnectionButtonTheme.light;
     final today = DateTime.now();
     final button = _ConnectionButton(
       look: look,
@@ -144,12 +145,12 @@ class ConnectionButton extends HookConsumerWidget {
       buttonColor: switch (look) {
         _Look.connected when degraded => _degradedColor,
         // the traffic waits for the chain hop: still on its way
-        _Look.connected when hopPending => const Color(0xFF455FE9),
+        _Look.connected when hopPending => theme.colorScheme.secondary,
         _Look.connected => buttonTheme.connectedColor!,
         _Look.noProxies => const Color.fromARGB(255, 185, 176, 103),
         _Look.failed => Colors.red,
         // the logo's own blue while the connection is on its way
-        _Look.connecting || _Look.waiting || _Look.hotReloading || _Look.disconnecting => const Color(0xFF455FE9),
+        _Look.connecting || _Look.waiting || _Look.hotReloading || _Look.disconnecting => theme.colorScheme.primary,
         _ => buttonTheme.idleColor!,
       },
       image: switch (look) {
