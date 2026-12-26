@@ -139,7 +139,7 @@ class HomePage extends HookConsumerWidget {
               children: [
                 Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(
+                    constraints: BoxConstraints(
                       maxWidth: PlatformUtils.isWindows ? 760 : 600,
                     ),
                     // The page does not move under the finger: no bounce (iOS) or stretch (Android) when it
