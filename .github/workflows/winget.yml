@@ -11,7 +11,9 @@ on:
 permissions: {}
 
 jobs:
+  # This fork has no ownership of Hiddify's upstream WinGet package identifiers.
   publish:
+    if: github.repository == 'hiddify/hiddify-app'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
