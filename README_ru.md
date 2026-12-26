@@ -44,7 +44,7 @@ SALMONIFY — форк бесплатного клиента Hiddify с прио
 
 ## 📥 Прямая загрузка
 
-Сборки Windows этого форка публикуются на [странице релизов SALMONIFY](https://github.com/Salmon-in-a-bucket/SEALINK/releases). Ссылки на остальные платформы ниже пока ведут на исходные сборки Hiddify:
+Установщик и portable-сборка для Windows появятся на [странице релизов SALMONIFY](https://github.com/Salmon-in-a-bucket/SEALINK/releases) после первой успешной сборки. Ссылки на остальные платформы ниже пока ведут на исходные сборки Hiddify.
 
 <div align=left>
 <table>
