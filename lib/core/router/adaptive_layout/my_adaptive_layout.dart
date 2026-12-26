@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
@@ -9,6 +11,7 @@ import 'package:hiddify/core/router/go_router/routing_config_notifier.dart';
 import 'package:hiddify/features/stats/widget/side_bar_stats_overview.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 
 class MyAdaptiveLayout extends HookConsumerWidget {
   const MyAdaptiveLayout({
@@ -53,6 +56,49 @@ class MyAdaptiveLayout extends HookConsumerWidget {
         HardwareKeyboard.instance.removeHandler(handler);
       };
     }, [isMobileBreakpoint, showProfilesAction, navigationShell.currentIndex]);
+    final desktopRail = NavigationRail(
+      extended: Breakpoint(context).isDesktop(),
+      destinations: _navRailDests(_actions(t, showProfilesAction, isMobileBreakpoint)),
+      selectedIndex: navigationShell.currentIndex,
+      onDestinationSelected: (index) => _onTap(context, index),
+      backgroundColor: PlatformUtils.isWindows ? Colors.transparent : null,
+      leading: PlatformUtils.isWindows
+          ? Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 20, 8, 24),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 9,
+                    height: 9,
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFA8E6C2),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(
+                    "SALMONIFY",
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurface,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1.1,
+                        ),
+                  ),
+                ],
+              ),
+            )
+          : null,
+      trailing: Breakpoint(context).isDesktop()
+          ? const Expanded(
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: SizedBox(width: 220, child: SideBarStatsOverview()),
+              ),
+            )
+          : null,
+    );
+
     // Owns the system back press for the whole shell.
     //
     // It has to sit here, on the visible shell, and nowhere else. A PopScope
@@ -99,20 +145,27 @@ class MyAdaptiveLayout extends HookConsumerWidget {
                     children: [
                       FocusScope(
                         node: navScopeNode,
-                        child: NavigationRail(
-                          extended: Breakpoint(context).isDesktop(),
-                          destinations: _navRailDests(_actions(t, showProfilesAction, isMobileBreakpoint)),
-                          selectedIndex: navigationShell.currentIndex,
-                          onDestinationSelected: (index) => _onTap(context, index),
-                          trailing: Breakpoint(context).isDesktop()
-                              ? const Expanded(
-                                  child: Align(
-                                    alignment: Alignment.bottomCenter,
-                                    child: SizedBox(width: 220, child: SideBarStatsOverview()),
+                        child: PlatformUtils.isWindows
+                            ? Padding(
+                                padding: const EdgeInsets.all(10),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(22),
+                                  child: BackdropFilter(
+                                    filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                                    child: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        color: Theme.of(context).colorScheme.surfaceContainer.withValues(alpha: .78),
+                                        border: Border.all(
+                                          color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: .42),
+                                        ),
+                                        borderRadius: BorderRadius.circular(22),
+                                      ),
+                                      child: desktopRail,
+                                    ),
                                   ),
-                                )
-                              : null,
-                        ),
+                                ),
+                              )
+                            : desktopRail,
                       ),
                       // Keeps the rail visible to screen readers (#2097).
                       //
