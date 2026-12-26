@@ -115,10 +115,10 @@ Name: "{userstartup}\{{DISPLAY_NAME}}"; Filename: "{app}\{{EXECUTABLE_NAME}}"; P
 Root: HKCU; Subkey: "Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers"; ValueName: "{app}\{{EXECUTABLE_NAME}}"; ValueType: none; Flags: deletevalue dontcreatekey noerror
 Root: HKLM; Subkey: "Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers"; ValueName: "{app}\{{EXECUTABLE_NAME}}"; ValueType: none; Flags: deletevalue dontcreatekey noerror
 
-; "Open with" Hiddify for .ovpn (OpenVPN), .conf (WireGuard) and .zip files: Explorer starts
-; Hiddify.exe with the file's path, and the app asks before adding it as a profile
+; "Open with" SALMONIFY for .ovpn (OpenVPN), .conf (WireGuard) and .zip files: Explorer starts
+; SALMONIFY.exe with the file's path, and the app asks before adding it as a profile
 ; (windows/runner/opened_files.cpp). Only offered, never made the default: .conf and .zip belong to
-; many programs, and an OpenVPN client may own .ovpn. The user makes Hiddify the default in Explorer.
+; many programs, and an OpenVPN client may own .ovpn. The user makes SALMONIFY the default in Explorer.
 Root: HKA; Subkey: "Software\Classes\Hiddify.Profile"; ValueType: string; ValueName: ""; ValueData: "Hiddify profile"; Flags: uninsdeletekey
 Root: HKA; Subkey: "Software\Classes\Hiddify.Profile\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{{EXECUTABLE_NAME}},0"
 Root: HKA; Subkey: "Software\Classes\Hiddify.Profile\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{{EXECUTABLE_NAME}}"" ""%1"""
