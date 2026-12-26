@@ -3,7 +3,7 @@
 // The portable zip unpacks to
 //   SALMONIFY\SALMONIFY.exe   this launcher
 //   SALMONIFY\app\          the whole release; a new release replaces this folder
-//   SALMONIFY\data\         the settings and profiles, made on first run
+//   SALMONIFY\data\         the settings and profiles, made on first run (see portableDataPath
 //                         in lib/core/directories/directories_provider.dart)
 // A shortcut (.lnk) can not do this: it holds an absolute path, which breaks once the folder is
 // unpacked elsewhere or moved.
