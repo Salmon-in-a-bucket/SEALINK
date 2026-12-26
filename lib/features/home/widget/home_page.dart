@@ -16,6 +16,7 @@ import 'package:hiddify/features/proxy/active/active_proxy_card.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_delay_indicator.dart';
 import 'package:hiddify/gen/assets.gen.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sliver_tools/sliver_tools.dart';
 
@@ -31,6 +32,10 @@ class HomePage extends HookConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: PlatformUtils.isWindows ? Colors.transparent : null,
+        surfaceTintColor: PlatformUtils.isWindows ? Colors.transparent : null,
+        elevation: PlatformUtils.isWindows ? 0 : null,
+        scrolledUnderElevation: PlatformUtils.isWindows ? 0 : null,
         // leading: (RootScaffold.stateKey.currentState?.hasDrawer ?? false) && showDrawerButton(context)
         //     ? DrawerButton(
         //         onPressed: () {
@@ -135,7 +140,7 @@ class HomePage extends HookConsumerWidget {
                 Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(
-                      maxWidth: 600, // Set the maximum width here
+                      maxWidth: PlatformUtils.isWindows ? 760 : 600,
                     ),
                     // The page does not move under the finger: no bounce (iOS) or stretch (Android) when it
                     // fits the screen. It still scrolls, without them, when it does not (a small screen or a
