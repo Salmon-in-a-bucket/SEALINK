@@ -236,7 +236,7 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
                           child: Column(
                             children: [
                               SizedBox(
-                                height: 42,
+                                height: kWindowCaptionHeight,
                                 child: WindowCaption(
                                   brightness: theme.brightness,
                                   backgroundColor: theme.colorScheme.surfaceContainerLow,
