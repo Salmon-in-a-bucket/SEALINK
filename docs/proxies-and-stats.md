@@ -27,6 +27,13 @@ hiddify-sing-box.
 - The active server is the chain hop under extra security, otherwise the first item of the first
   group (`_activeOf`).
 - A delay is valid when `0 < d < 65000`: 0 means not tested, 65000 or more means a timeout.
+- URL health checks can use several probe URLs. The app supplies the user's primary
+  `connection-test-url`; when a profile supplies `connection-test-urls`, the core can use that
+  list. Otherwise it adds Apple, Cloudflare and Google checks, unless the primary host is blocked,
+  in which case it keeps only the primary URL. The core configures these URLs in
+  `MonitoringOptions.URLs`; the app currently receives one delay value per proxy rather than a
+  separate visible result for each endpoint. A per-endpoint breakdown would therefore need a
+  core/API change, not just another widget.
 - A proxy's flag: `ipinfo` is where it exits, `serverIpinfo` where its server is. The "Flag shows"
   menu (`ProxyFlagNotifier`, preference `proxies_flag`) picks one of these looks:
   - `bubble`, the default: the exit's flag, with the server's flag in a speech bubble on its corner
