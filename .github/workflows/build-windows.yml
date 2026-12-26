@@ -1,10 +1,10 @@
-# Windows Setup.exe, MSIX and portable zip.
+# SALMONIFY Windows Setup.exe and portable zip.
 #
 # Code signing: a publicly trusted certificate is what keeps the Go/Flutter binaries off the
 # VirusTotal "trojan" heuristics. See docs/windows-code-signing.md for the secrets and the
 # backend choice (Azure Artifact Signing preferred, CA-issued PFX as fallback).
 # SignPath takes over the PE files and Setup.exe when the repository variable
-# SIGNPATH_SIGNING_POLICY_SLUG is set (the MSIX stays on the PFX: the Store re-signs it).
+# SIGNPATH_SIGNING_POLICY_SLUG is set.
 name: Build Windows
 
 on:
@@ -89,7 +89,7 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       # The non-portable Release tree. Without `release` this is the whole check; with it, the
-      # tree is Authenticode-signed *before* Inno/MSIX pack it, so the PE files an install drops
+      # tree is Authenticode-signed *before* Inno packs it, so the PE files an install drops
       # are signed (reduces Sysmon/AV "unsigned dropper" noise).
       - name: Build the Release tree
         run: make windows-validate
@@ -179,34 +179,23 @@ jobs:
 
       # fastforge runs `flutter build windows` again before packing, which re-copies unsigned
       # plugin DLLs; the Makefile passes a fastforge pre-package hook (WINDOWS_PACKAGE_HOOK) that
-      # signs the Release tree right before Inno/MSIX read it. The Inno compiler then signs
+      # signs the Release tree right before Inno reads it. The Inno compiler then signs
       # Setup.exe and the uninstaller through the "hiddifysign" Sign Tool (HIDDIFY_INNO_SIGNTOOL).
       - name: Package Setup.exe
         if: inputs.release
         env: *signing-env
         run: make windows-exe-release
 
-      - name: Give the MSIX of a beta its own version
-        if: inputs.release
-        shell: bash
-        # git may check the script out with CRLF here, which bash does not read
-        run: tr -d '\r' < windows/scripts/msix_beta_version.sh | bash -s -- "$GITHUB_REF_NAME"
-
-      - name: Package the MSIX
-        if: inputs.release
-        env: *signing-env
-        run: make windows-msix-release
-
-      # Signs Setup.exe / MSIX and the PE files inside the portable zip. Skips files that already
+      # Signs Setup.exe and the PE files inside the portable zip. Skips files that already
       # verify as signed (MSVC runtimes; pre-signed Release PE). With SignPath the zip's PE files
-      # are signed already, the MSIX was signed by the msix tool and Setup.exe goes to SignPath.
+      # are signed already and Setup.exe goes to SignPath.
       - name: Sign the packages
         if: inputs.release && env.USE_SIGNPATH != 'true'
         env: *signing-env
         run: |
           & .\windows\scripts\sign_windows_artifacts.ps1 -Path dist
 
-      # The names must match prepare_release_notes.py, windows-store-sync.yml and the README.
+      # The names must match prepare_release_notes.py and the README.
       - name: Collect the packages
         if: inputs.release
         run: |
@@ -214,7 +203,6 @@ jobs:
           New-Item -ItemType Directory -Path out -Force | Out-Null
           $names = [ordered]@{
             exe  = 'SALMONIFY-Windows-Setup-x64.exe'
-            msix = 'Hiddify-Windows-Setup-x64.Msix'
             zip  = 'SALMONIFY-Windows-Portable-x64.zip'
           }
           foreach ($ext in $names.Keys) {
