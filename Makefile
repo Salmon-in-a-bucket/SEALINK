@@ -344,16 +344,16 @@ windows-zip-release:
 	$(YELLOW)Post-processing Windows portable$(DONE); \
 	cd "$$ZIP_DIR"; \
 	$(BLUE)Extracting and Repacking...$(DONE); \
-	mkdir -p Hiddify/app; \
-	unzip -q "$$ZIP_FILE" -d Hiddify/app/; \
+	mkdir -p SALMONIFY/app; \
+	unzip -q "$ZIP_FILE" -d SALMONIFY/app/; \
 	rm "$$ZIP_FILE"; \
-	cp "$$LAUNCHER" Hiddify/Hiddify.exe; \
+	cp "$LAUNCHER" SALMONIFY/SALMONIFY.exe; \
 	if command -v 7z > /dev/null 2>&1; then \
-	  7z a -tzip -bso0 -bsp0 "$$FILE_NAME.zip" Hiddify; \
+	  7z a -tzip -bso0 -bsp0 "$FILE_NAME.zip" SALMONIFY; \
 	else \
-	  pwsh -NoProfile -Command "Compress-Archive -Path Hiddify -DestinationPath '$$FILE_NAME.zip' -Force"; \
+	  pwsh -NoProfile -Command "Compress-Archive -Path SALMONIFY -DestinationPath '$$FILE_NAME.zip' -Force"; \
 	fi; \
-	rm -rf Hiddify; \
+	rm -rf SALMONIFY; \
 	$(GREEN)Successful$(DONE)
 
 windows-exe-release:
