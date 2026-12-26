@@ -6,6 +6,10 @@ on:
       - feature/salmonify-windows-theme
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -67,3 +71,13 @@ jobs:
           generated-code: true
       - name: Build Windows release tree
         run: make windows-validate
+      - name: Package the portable preview
+        run: make windows-zip-release
+      - name: Upload the unsigned portable preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: SALMONIFY-Windows-Portable-Preview-unsigned
+          path: dist/**/SALMONIFY-Windows-Portable-x64.zip
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
