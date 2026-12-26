@@ -38,7 +38,10 @@ class AppTheme {
             )
           : null,
       extensions: <ThemeExtension<dynamic>>{
-        PlatformUtils.isWindows ? ConnectionButtonTheme.salmonify : ConnectionButtonTheme.light,
+        if (PlatformUtils.isWindows)
+          ConnectionButtonTheme.salmonify
+        else
+          ConnectionButtonTheme.light,
       },
       cardTheme: PlatformUtils.isWindows
           ? CardThemeData(
@@ -94,7 +97,10 @@ class AppTheme {
             )
           : null,
       extensions: <ThemeExtension<dynamic>>{
-        PlatformUtils.isWindows ? ConnectionButtonTheme.salmonify : ConnectionButtonTheme.light,
+        if (PlatformUtils.isWindows)
+          ConnectionButtonTheme.salmonify
+        else
+          ConnectionButtonTheme.light,
       },
       cardTheme: PlatformUtils.isWindows
           ? CardThemeData(

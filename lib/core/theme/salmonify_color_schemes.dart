@@ -8,7 +8,6 @@ import 'package:material_ui/material_ui.dart';
 abstract final class SalmonifyColorSchemes {
   static final ColorScheme light = ColorScheme.fromSeed(
     seedColor: const Color(0xFF245B46),
-    brightness: Brightness.light,
   ).copyWith(
     primary: const Color(0xFF245B46),
     onPrimary: const Color(0xFFFFFFFF),
