@@ -76,33 +76,33 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
       floatingActionButton: PlatformUtils.isWindows
           ? null
           : Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          // the speed of the proxies listed: what it tests and the data it takes show first, and
-          // it starts from there
-          if (proxies.value case final group?)
-            FloatingActionButton.small(
-              heroTag: 'upload-test',
-              onPressed: () async {
-                final count = group.items.where((e) => !e.isGroup && !e.resting).length;
-                if (await ref.read(dialogNotifierProvider.notifier).showSpeedTest(count: count)) {
-                  await ref.read(proxiesOverviewNotifierProvider.notifier).speedTestAll();
-                }
-              },
-              tooltip: t.pages.proxies.speedTest.title,
-              child: const Icon(Icons.speed_rounded),
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                // the speed of the proxies listed: what it tests and the data it takes show first, and
+                // it starts from there
+                if (proxies.value case final group?)
+                  FloatingActionButton.small(
+                    heroTag: 'upload-test',
+                    onPressed: () async {
+                      final count = group.items.where((e) => !e.isGroup && !e.resting).length;
+                      if (await ref.read(dialogNotifierProvider.notifier).showSpeedTest(count: count)) {
+                        await ref.read(proxiesOverviewNotifierProvider.notifier).speedTestAll();
+                      }
+                    },
+                    tooltip: t.pages.proxies.speedTest.title,
+                    child: const Icon(Icons.speed_rounded),
+                  ),
+                const Gap(12),
+                FloatingActionButton(
+                  // the group shown: the main one, or a routing rule's
+                  onPressed: () async =>
+                      await ref.read(proxiesOverviewNotifierProvider.notifier).urlTest(proxies.value?.tag ?? "select"),
+                  tooltip: t.pages.proxies.testDelay,
+                  child: const Icon(Icons.bolt_rounded),
+                ),
+              ],
             ),
-          const Gap(12),
-          FloatingActionButton(
-            // the group shown: the main one, or a routing rule's
-            onPressed: () async =>
-                await ref.read(proxiesOverviewNotifierProvider.notifier).urlTest(proxies.value?.tag ?? "select"),
-            tooltip: t.pages.proxies.testDelay,
-            child: const Icon(Icons.bolt_rounded),
-          ),
-        ],
-      ),
       body: proxies.when(
         data: (group) => group != null
             ? LayoutBuilder(
