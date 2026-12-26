@@ -1,9 +1,9 @@
-app_id: 6L903538-42B1-4596-G479-BJ779F21A65D
-publisher_name: Hiddify
-publisher_url: https://github.com/hiddify/hiddify-app
-display_name: Hiddify
+app_id: AD6E8D0A-5B46-4BBF-9A50-3F6A2C0E71D4
+publisher_name: Salmon-in-a-bucket
+publisher_url: https://github.com/Salmon-in-a-bucket/SEALINK
+display_name: SALMONIFY
 create_desktop_icon: true
-install_dir_name: "{autopf64}\\Hiddify"
+install_dir_name: "{autopf64}\\SALMONIFY"
 setup_icon_file: windows\runner\resources\app_icon.ico
 # The first locale is the setup's language when Windows' UI language matches none.
 locales:
