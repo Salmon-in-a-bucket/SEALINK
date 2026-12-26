@@ -86,6 +86,17 @@ The EXE installer config also reuses the upstream `app_id` and the upstream Hidd
 
 Before enabling installer releases, decide whether SALMONIFY will have its own Microsoft Store product identity and trusted signing publisher. Then update the installer metadata, package identity, file associations, execution alias, output names, release URLs and signing workflow as one reviewed change. Until that is done, use only the clearly labelled unsigned portable preview for controlled testing.
 
+
+## Target distribution: one Windows installer EXE
+
+The intended end-user download is a single file: `SALMONIFY-Setup-x64.exe`. The user should download it, run the setup wizard, and receive a normal installed SALMONIFY application with its required application files bundled, a Start Menu entry, an optional desktop shortcut, and a normal uninstall entry. The user must not need to download Flutter, install developer tools, unpack a ZIP manually, or copy runtime files by hand.
+
+This means a self-contained installer, not a claim that the entire Flutter application can be reduced to one standalone executable. The installed application may consist of several files under its installation directory; the installer is the single download.
+
+The current CI preview does not produce this installer. It produces only the unsigned portable ZIP. The existing Inno Setup template also contains Hiddify-specific service names, registry file associations and user-data cleanup paths. Changing only the EXE config's display name, AppId or install directory would be unsafe: the resulting installer could still stop, remove or alter Hiddify components/data. A SALMONIFY installer therefore needs a reviewed, SALMONIFY-scoped install/upgrade/uninstall implementation before the EXE artifact can be enabled.
+
+The intended installer should use a unique SALMONIFY AppId and install directory so it can coexist with Hiddify. It should not claim a Microsoft Store identity or trusted publisher signature that the project does not own. Until signing is configured, any setup build must be clearly labelled unsigned preview and must not be presented as a production release.
+
 ## Release gate
 
 A preview becomes a release candidate only after all of the following are true:
