@@ -10,8 +10,8 @@ import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.
 import 'package:hiddify/core/router/go_router/routing_config_notifier.dart';
 import 'package:hiddify/features/stats/widget/side_bar_stats_overview.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:hiddify/utils/platform_utils.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MyAdaptiveLayout extends HookConsumerWidget {
   const MyAdaptiveLayout({
@@ -65,28 +65,38 @@ class MyAdaptiveLayout extends HookConsumerWidget {
       leading: PlatformUtils.isWindows
           ? Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 20, 8, 24),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 9,
-                    height: 9,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFA8E6C2),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Text(
-                    "SALMONIFY",
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurface,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 1.1,
+              child: Breakpoint(context).isDesktop()
+                  ? Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 9,
+                          height: 9,
+                          decoration: const BoxDecoration(
+                            color: Color(0xFFA8E6C2),
+                            shape: BoxShape.circle,
+                          ),
                         ),
-                  ),
-                ],
-              ),
+                        const SizedBox(width: 10),
+                        Text(
+                          "SALMONIFY",
+                          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                color: Theme.of(context).colorScheme.onSurface,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 1.1,
+                              ),
+                        ),
+                      ],
+                    )
+                  : const SizedBox.square(
+                      dimension: 9,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: Color(0xFFA8E6C2),
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
             )
           : null,
       trailing: Breakpoint(context).isDesktop()
