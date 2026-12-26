@@ -47,6 +47,14 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      appBarTheme: PlatformUtils.isWindows
+          ? const AppBarTheme(
+              backgroundColor: Colors.transparent,
+              surfaceTintColor: Colors.transparent,
+              elevation: 0,
+              scrolledUnderElevation: 0,
+            )
+          : null,
       scaffoldBackgroundColor: PlatformUtils.isWindows
           ? scheme.surface
           : mode.trueBlack
@@ -54,7 +62,9 @@ class AppTheme {
           : scheme.surface,
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
-      extensions: <ThemeExtension<dynamic>>{PlatformUtils.isWindows ? ConnectionButtonTheme.salmonify : ConnectionButtonTheme.light},
+      extensions: <ThemeExtension<dynamic>>{
+        PlatformUtils.isWindows ? ConnectionButtonTheme.salmonify : ConnectionButtonTheme.light,
+      },
     );
   }
 
