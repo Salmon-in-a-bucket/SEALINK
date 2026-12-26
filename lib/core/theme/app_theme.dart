@@ -26,7 +26,9 @@ class AppTheme {
       colorScheme: scheme,
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
-      extensions: <ThemeExtension<dynamic>>{PlatformUtils.isWindows ? ConnectionButtonTheme.salmonify : ConnectionButtonTheme.light},
+      extensions: <ThemeExtension<dynamic>>{
+        PlatformUtils.isWindows ? ConnectionButtonTheme.salmonify : ConnectionButtonTheme.light,
+      },
     );
   }
 
@@ -37,7 +39,11 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      scaffoldBackgroundColor: PlatformUtils.isWindows ? scheme.surface : mode.trueBlack ? Colors.black : scheme.surface,
+      scaffoldBackgroundColor: PlatformUtils.isWindows
+          ? scheme.surface
+          : mode.trueBlack
+          ? Colors.black
+          : scheme.surface,
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
       extensions: <ThemeExtension<dynamic>>{PlatformUtils.isWindows ? ConnectionButtonTheme.salmonify : ConnectionButtonTheme.light},
