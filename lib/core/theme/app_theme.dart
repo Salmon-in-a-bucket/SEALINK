@@ -29,6 +29,35 @@ class AppTheme {
       extensions: <ThemeExtension<dynamic>>{
         PlatformUtils.isWindows ? ConnectionButtonTheme.salmonify : ConnectionButtonTheme.light,
       },
+      cardTheme: PlatformUtils.isWindows
+          ? CardThemeData(
+              color: scheme.surfaceContainerLow,
+              surfaceTintColor: Colors.transparent,
+              shadowColor: scheme.shadow.withValues(alpha: .12),
+              elevation: 1,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18),
+                side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .48)),
+              ),
+            )
+          : null,
+      dialogTheme: PlatformUtils.isWindows
+          ? DialogThemeData(
+              backgroundColor: scheme.surfaceContainerLow,
+              surfaceTintColor: Colors.transparent,
+              elevation: 12,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(22),
+                side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .55)),
+              ),
+            )
+          : null,
+      listTileTheme: PlatformUtils.isWindows
+          ? ListTileThemeData(
+              iconColor: scheme.onSurfaceVariant,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            )
+          : null,
     );
   }
 
