@@ -80,7 +80,7 @@ class ProfilesPage extends HookConsumerWidget {
             ),
       body: asyncProfiles.when(
         data: (data) => ReorderableListView.builder(
-          padding: const EdgeInsets.all(12).copyWith(bottom: 84),
+          padding: const EdgeInsets.all(12).copyWith(bottom: PlatformUtils.isWindows ? 12 : 84),
           buildDefaultDragHandles: false,
           // onReorderItem reports newIndex already adjusted for the dragged item's removal
           onReorderItem: (oldIndex, newIndex) =>
@@ -89,7 +89,13 @@ class ProfilesPage extends HookConsumerWidget {
             // the gap a separated list would put between items, kept on the item itself
             key: ValueKey(data[index].id),
             padding: EdgeInsets.only(bottom: index < data.length - 1 ? 12 : 0),
-            child: ProfileTile(profile: data[index], dragIndex: index),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: PlatformUtils.isWindows ? 980 : double.infinity),
+                child: ProfileTile(profile: data[index], dragIndex: index),
+              ),
+            ),
           ),
           itemCount: data.length,
         ),
