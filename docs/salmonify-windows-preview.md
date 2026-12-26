@@ -111,6 +111,10 @@ A preview becomes a release candidate only after all of the following are true:
 Until those checks pass, keep the artifact labelled **unsigned preview**.
 
 
+
+
+A deeper audit of the pinned Windows service implementation is recorded in [SALMONIFY Windows service-isolation audit](salmonify-windows-service-isolation.md). It confirms that unique installer metadata alone is insufficient for side-by-side installation: the core currently shares a machine-wide service identity, control endpoint and ProgramData state with Hiddify.
+
 ## Installer script safety findings
 
 A source review of `windows/packaging/exe/inno_setup.sas` found additional Hiddify-coupled behavior beyond the visible setup metadata:
