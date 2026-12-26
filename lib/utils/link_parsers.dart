@@ -15,7 +15,7 @@ abstract class LinkParser {
   }
 
   // protocols schemas
-  static const protocols = ['hiddify', 'v2ray', 'v2rayn', 'v2rayng', 'clash', 'clashmeta', 'sing-box'];
+  static const protocols = ['salmonify', 'v2ray', 'v2rayn', 'v2rayng', 'clash', 'clashmeta', 'sing-box'];
 
   /// The subscription link in [link], its host in ASCII: a host in another script is fetched,
   /// stored, and shown to confirm a deep link as `xn--...`, which a look-alike letter can not hide.
@@ -35,7 +35,7 @@ abstract class LinkParser {
     if (uri == null || !uri.hasScheme || !uri.hasAuthority) return null;
     final queryParams = uri.queryParameters;
     switch (uri.scheme) {
-      case 'hiddify':
+      case 'hiddify' || 'salmonify':
         if (queryParams.containsKey('url')) {
           // Doc form: hiddify://install-config?url=<uri>#<name> — the name lives
           // in the fragment. Prefer an explicit `name=` param, else the fragment.
