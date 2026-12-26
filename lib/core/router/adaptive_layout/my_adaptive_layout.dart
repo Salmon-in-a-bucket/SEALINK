@@ -9,6 +9,7 @@ import 'package:hiddify/core/router/go_router/routing_config_notifier.dart';
 import 'package:hiddify/features/stats/widget/side_bar_stats_overview.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 
 class MyAdaptiveLayout extends HookConsumerWidget {
   const MyAdaptiveLayout({
@@ -25,6 +26,7 @@ class MyAdaptiveLayout extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsProvider).requireValue;
+    final scheme = Theme.of(context).colorScheme;
     // focus switch management
     final primaryFocusHash = useState<int?>(null);
     final navScopeNode = useFocusScopeNode();
@@ -99,19 +101,55 @@ class MyAdaptiveLayout extends HookConsumerWidget {
                     children: [
                       FocusScope(
                         node: navScopeNode,
-                        child: NavigationRail(
-                          extended: Breakpoint(context).isDesktop(),
-                          destinations: _navRailDests(_actions(t, showProfilesAction, isMobileBreakpoint)),
-                          selectedIndex: navigationShell.currentIndex,
-                          onDestinationSelected: (index) => _onTap(context, index),
-                          trailing: Breakpoint(context).isDesktop()
-                              ? const Expanded(
-                                  child: Align(
-                                    alignment: Alignment.bottomCenter,
-                                    child: SizedBox(width: 220, child: SideBarStatsOverview()),
+                        child: DecoratedBox(
+                          decoration: PlatformUtils.isWindows
+                              ? BoxDecoration(
+                                  color: scheme.surfaceContainerLow,
+                                  border: Border(
+                                    right: BorderSide(
+                                      color: scheme.outlineVariant.withValues(alpha: 0.62),
+                                    ),
                                   ),
                                 )
-                              : null,
+                              : const BoxDecoration(),
+                          child: NavigationRail(
+                            backgroundColor: PlatformUtils.isWindows ? Colors.transparent : null,
+                            indicatorColor: PlatformUtils.isWindows ? scheme.primaryContainer : null,
+                            indicatorShape: PlatformUtils.isWindows
+                                ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))
+                                : null,
+                            selectedIconTheme: PlatformUtils.isWindows
+                                ? IconThemeData(color: scheme.onPrimaryContainer)
+                                : null,
+                            unselectedIconTheme: PlatformUtils.isWindows
+                                ? IconThemeData(color: scheme.onSurfaceVariant)
+                                : null,
+                            selectedLabelTextStyle: PlatformUtils.isWindows
+                                ? Theme.of(context).textTheme.labelLarge?.copyWith(
+                                    color: scheme.onSurface,
+                                    fontWeight: FontWeight.w700,
+                                  )
+                                : null,
+                            unselectedLabelTextStyle: PlatformUtils.isWindows
+                                ? Theme.of(context).textTheme.labelLarge?.copyWith(
+                                    color: scheme.onSurfaceVariant,
+                                  )
+                                : null,
+                            minWidth: PlatformUtils.isWindows ? 72 : 72,
+                            minExtendedWidth: PlatformUtils.isWindows ? 224 : 256,
+                            extended: Breakpoint(context).isDesktop(),
+                            destinations: _navRailDests(_actions(t, showProfilesAction, isMobileBreakpoint)),
+                            selectedIndex: navigationShell.currentIndex,
+                            onDestinationSelected: (index) => _onTap(context, index),
+                            trailing: Breakpoint(context).isDesktop()
+                                ? const Expanded(
+                                    child: Align(
+                                      alignment: Alignment.bottomCenter,
+                                      child: SizedBox(width: 220, child: SideBarStatsOverview()),
+                                    ),
+                                  )
+                                : null,
+                          ),
                         ),
                       ),
                       // Keeps the rail visible to screen readers (#2097).
