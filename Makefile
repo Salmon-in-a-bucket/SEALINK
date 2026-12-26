@@ -316,7 +316,7 @@ ifneq ($(WINDOWS_SIGN_BACKEND),)
 WINDOWS_PACKAGE_HOOK=--hook-pre=windows/scripts/sign_release_tree.sh
 endif
 
-windows-release: windows-zip-release windows-exe-release windows-msix-release
+windows-release: windows-zip-release windows-exe-release
 
 windows-validate:
 	flutter build windows --release --target $(TARGET) $(BUILD_ARGS)
