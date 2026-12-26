@@ -116,7 +116,7 @@ class HomePage extends HookConsumerWidget {
                 image: DecorationImage(
                   image: const AssetImage('assets/images/world_map.png'), // Replace with your image path
                   fit: BoxFit.cover,
-                  opacity: 0.09,
+                  opacity: PlatformUtils.isWindows ? 0 : 0.09,
                   colorFilter: theme.brightness == Brightness.dark
                       ? ColorFilter.mode(Colors.white.withValues(alpha: .15), BlendMode.srcIn) //
                       : ColorFilter.mode(
@@ -453,7 +453,7 @@ class _SalmonifyGlassPanel extends StatelessWidget {
           filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: colors.surfaceContainerLow.withValues(alpha: .78),
+              color: colors.surfaceContainerLow.withValues(alpha: .70),
               borderRadius: radius,
               border: Border.all(color: colors.outlineVariant.withValues(alpha: .62)),
             ),

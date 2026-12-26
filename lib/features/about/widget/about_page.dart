@@ -138,6 +138,14 @@ class AboutPage extends HookConsumerWidget {
                 },
               ),
               ListTile(
+                title: const Text('Основа проекта'),
+                subtitle: const Text('Hiddify Next - оригинальный проект и его разработчики'),
+                trailing: const Icon(Icons.open_in_new_rounded),
+                onTap: () async {
+                  await UriUtils.tryLaunch(Uri.parse('https://github.com/hiddify/hiddify-next'));
+                },
+              ),
+              ListTile(
                 title: Text(t.pages.about.sourceCode),
                 trailing: const Icon(Icons.open_in_new_rounded),
                 onTap: () async {

@@ -24,11 +24,12 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      scaffoldBackgroundColor: PlatformUtils.isWindows ? Colors.transparent : null,
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
       appBarTheme: PlatformUtils.isWindows
           ? AppBarThemeData(
-              backgroundColor: scheme.surface,
+              backgroundColor: Colors.transparent,
               foregroundColor: scheme.onSurface,
               elevation: 0,
               scrolledUnderElevation: 0,
@@ -45,7 +46,7 @@ class AppTheme {
       },
       cardTheme: PlatformUtils.isWindows
           ? CardThemeData(
-              color: scheme.surfaceContainerLow,
+              color: scheme.surfaceContainerLow.withValues(alpha: .72),
               surfaceTintColor: Colors.transparent,
               shadowColor: scheme.shadow.withValues(alpha: .12),
               elevation: 1,
@@ -69,7 +70,12 @@ class AppTheme {
       listTileTheme: PlatformUtils.isWindows
           ? ListTileThemeData(
               iconColor: scheme.onSurfaceVariant,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              tileColor: scheme.surfaceContainerLow.withValues(alpha: .58),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .22)),
+              ),
             )
           : null,
     );
@@ -82,12 +88,12 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      scaffoldBackgroundColor: mode.trueBlack ? Colors.black : scheme.surface,
+      scaffoldBackgroundColor: PlatformUtils.isWindows ? Colors.transparent : (mode.trueBlack ? Colors.black : scheme.surface),
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
       appBarTheme: PlatformUtils.isWindows
           ? AppBarThemeData(
-              backgroundColor: scheme.surface,
+              backgroundColor: Colors.transparent,
               foregroundColor: scheme.onSurface,
               elevation: 0,
               scrolledUnderElevation: 0,
@@ -104,7 +110,7 @@ class AppTheme {
       },
       cardTheme: PlatformUtils.isWindows
           ? CardThemeData(
-              color: scheme.surfaceContainerLow,
+              color: scheme.surfaceContainerLow.withValues(alpha: .72),
               surfaceTintColor: Colors.transparent,
               shadowColor: scheme.shadow.withValues(alpha: .12),
               elevation: 1,

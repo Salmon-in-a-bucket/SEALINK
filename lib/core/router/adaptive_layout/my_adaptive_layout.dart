@@ -95,6 +95,7 @@ class MyAdaptiveLayout extends HookConsumerWidget {
         },
         child: Material(
           child: Scaffold(
+            backgroundColor: PlatformUtils.isWindows ? Colors.transparent : null,
             body: isMobileBreakpoint
                 ? navigationShell
                 : Row(
@@ -104,7 +105,7 @@ class MyAdaptiveLayout extends HookConsumerWidget {
                         child: DecoratedBox(
                           decoration: PlatformUtils.isWindows
                               ? BoxDecoration(
-                                  color: scheme.surfaceContainerLow,
+                                  color: scheme.surfaceContainerLow.withValues(alpha: .66),
                                   border: Border(
                                     right: BorderSide(
                                       color: scheme.outlineVariant.withValues(alpha: 0.62),

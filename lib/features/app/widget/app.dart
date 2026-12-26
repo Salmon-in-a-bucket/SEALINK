@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show ImageFilter;
 
 import 'package:accessibility_tools/accessibility_tools.dart';
 import 'package:flutter/foundation.dart';
@@ -218,6 +219,31 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
+                        if (PlatformUtils.isWindows) ...[
+                          Positioned.fill(
+                            child: ImageFiltered(
+                              imageFilter: ImageFilter.blur(sigmaX: 9, sigmaY: 9),
+                              child: Image.asset(
+                                'assets/images/salmonify-bio-background.jpg',
+                                fit: BoxFit.cover,
+                                alignment: Alignment.center,
+                                filterQuality: FilterQuality.medium,
+                              ),
+                            ),
+                          ),
+                          const Positioned.fill(
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: Color(0xB90A1711),
+                                gradient: LinearGradient(
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                  colors: [Color(0xC90A1A13), Color(0xA60D2118), Color(0xD90A1510)],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                         if (upgrader == null)
                           page
                         else

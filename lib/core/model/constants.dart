@@ -4,15 +4,15 @@ import 'package:material_ui/material_ui.dart';
 
 abstract class Constants {
   static const appName = "Hiddify";
-  static const githubUrl = "https://github.com/hiddify/hiddify-next";
+  static const githubUrl = "https://github.com/Salmon-in-a-bucket/SEALINK";
   static const licenseUrl = "https://github.com/hiddify/hiddify-app/blob/main/LICENSE.md";
   static const githubReleasesApiUrl = "https://api.github.com/repos/hiddify/hiddify-app/releases";
   static const githubLatestReleaseUrl = "https://github.com/hiddify/hiddify-app/releases/latest";
-  static const telegramChannelUrl = "https://t.me/hiddify";
-  static const telegramChannelHandle = "@hiddify";
+  static const telegramChannelUrl = "https://t.me/CoveSLMN";
+  static const telegramChannelHandle = "@CoveSLMN";
 
   /// Opens the channel in the Telegram app; [telegramChannelUrl] when the app is not there.
-  static const telegramChannelAppUrl = "tg://resolve?domain=hiddify";
+  static const telegramChannelAppUrl = "tg://resolve?domain=CoveSLMN";
   static const bugReportEmail = "bug@hiddify.com";
 
   /// The bot that turns a report into an issue; the app starts it with the device's details
