@@ -66,6 +66,10 @@ Run these checks in a disposable Windows account or virtual machine. Use non-sen
 
 Record the Windows version, display scaling, commit SHA, workflow run URL and exact reproduction steps for every failure. Redact profile links, credentials, IP addresses and personal data from logs and screenshots before sharing them.
 
+## Known release-pipeline gap
+
+The preview workflow validates the portable ZIP only. The separate general Windows release workflow on this branch still contains upstream Hiddify/MSIX packaging steps and Hiddify-named release outputs. Do not use that workflow to publish a SALMONIFY release until its installer, artifact names, signing configuration and release metadata have been reconciled and tested. The preview workflow passing does not validate the installer workflow.
+
 ## Release gate
 
 A preview becomes a release candidate only after all of the following are true:
