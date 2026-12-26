@@ -267,9 +267,12 @@ end;
 
 function InitializeSetup(): Boolean;
 begin
-  // Current elevated core service — stop only so binaries can be replaced on upgrade.
-  StopServiceByName('HiddifyAdminBG', False);
-  // Legacy name from older builds — stop and remove if still present.
-  StopServiceByName('HiddifyTunnelService', True);
+  // A fork can coexist with an upstream install. Stop only services whose recorded app path
+  // belongs to this SALMONIFY installation; never stop another Hiddify install's service.
+  if ServiceRunsFromApp('HiddifyAdminBG') then
+    StopServiceByName('HiddifyAdminBG', False);
+  // Legacy name from older builds: remove it only when it belongs to this install as well.
+  if ServiceRunsFromApp('HiddifyTunnelService') then
+    StopServiceByName('HiddifyTunnelService', True);
   Result := True;
 end;
