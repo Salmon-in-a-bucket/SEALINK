@@ -265,14 +265,16 @@ begin
   end;
 end;
 
-function InitializeSetup(): Boolean;
+procedure CurStepChanged(CurStep: TSetupStep);
 begin
-  // A fork can coexist with an upstream install. Stop only services whose recorded app path
-  // belongs to this SALMONIFY installation; never stop another Hiddify install's service.
-  if ServiceRunsFromApp('HiddifyAdminBG') then
-    StopServiceByName('HiddifyAdminBG', False);
-  // Legacy name from older builds: remove it only when it belongs to this install as well.
-  if ServiceRunsFromApp('HiddifyTunnelService') then
-    StopServiceByName('HiddifyTunnelService', True);
-  Result := True;
+  // Run after the user has chosen the final {app} path. A fork can coexist with an upstream
+  // install, so stop only services whose registered app path belongs to this SALMONIFY install.
+  if CurStep = ssInstall then
+  begin
+    if ServiceRunsFromApp('HiddifyAdminBG') then
+      StopServiceByName('HiddifyAdminBG', False);
+    // Legacy name from older builds: remove it only when it belongs to this install as well.
+    if ServiceRunsFromApp('HiddifyTunnelService') then
+      StopServiceByName('HiddifyTunnelService', True);
+  end;
 end;
