@@ -6,6 +6,10 @@ abstract class Constants {
   static const appName = "Hiddify";
   static const githubUrl = "https://github.com/Salmon-in-a-bucket/SEALINK";
   static const websiteUrl = "https://salmon-in-a-bucket.github.io/";
+  static const telegramChannelUrl = "https://t.me/hiddify";
+  static const telegramChannelHandle = "@hiddify";
+  /// Opens the channel in the Telegram app; [telegramChannelUrl] when the app is not there.
+  static const telegramChannelAppUrl = "tg://resolve?domain=hiddify";
   static const licenseUrl = "https://github.com/hiddify/hiddify-app/blob/main/LICENSE.md";
   static const githubReleasesApiUrl = "https://api.github.com/repos/hiddify/hiddify-app/releases";
   static const githubLatestReleaseUrl = "https://github.com/hiddify/hiddify-app/releases/latest";
