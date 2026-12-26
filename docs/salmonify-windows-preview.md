@@ -70,6 +70,12 @@ Record the Windows version, display scaling, commit SHA, workflow run URL and ex
 
 The preview workflow validates the portable ZIP only. The separate general Windows release workflow on this branch still contains upstream Hiddify/MSIX packaging steps and Hiddify-named release outputs. Do not use that workflow to publish a SALMONIFY release until its installer, artifact names, signing configuration and release metadata have been reconciled and tested. The preview workflow passing does not validate the installer workflow.
 
+
+
+## Build-input provenance audit
+
+The Windows preview currently downloads a moving Hiddify core `draft` archive instead of building from the pinned submodule. This means the pinned-source service review is not yet proof of the packaged binary's behavior. See [the Windows build-input and core provenance audit](salmonify-windows-build-provenance-audit.md) before treating the preview as a production candidate.
+
 ## Windows identity audit
 
 The Windows shell and the installer identities are separate layers. The current portable preview deliberately keeps the Flutter runner executable named `Hiddify.exe` inside `app/`; the top-level `SALMONIFY.exe` launcher starts that exact path. This avoids breaking the existing Flutter/CMake output and launcher contract. Do not rename the inner executable unless the CMake target, launcher path, packaging scripts and validation checks are changed together.
