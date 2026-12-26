@@ -38,6 +38,24 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
       appBar: AppBar(
         title: Text(t.pages.proxies.title),
         actions: [
+          if (PlatformUtils.isWindows) ...[
+            if (proxies.value case final group?)
+              IconButton(
+                tooltip: t.pages.proxies.speedTest.title,
+                onPressed: () async {
+                  final count = group.items.where((e) => !e.isGroup && !e.resting).length;
+                  if (await ref.read(dialogNotifierProvider.notifier).showSpeedTest(count: count)) {
+                    await ref.read(proxiesOverviewNotifierProvider.notifier).speedTestAll();
+                  }
+                },
+                icon: const Icon(Icons.speed_rounded),
+              ),
+            TextButton.icon(
+              onPressed: () => ref.read(proxiesOverviewNotifierProvider.notifier).urlTest(proxies.value?.tag ?? "select"),
+              icon: const Icon(Icons.bolt_rounded, size: 18),
+              label: Text(t.pages.proxies.testDelay),
+            ),
+          ],
           // one filter: the profile's, which the core applies (keep top), and the list's "invalid"
           const ProxiesFilterAction(),
           PopupMenuButton<ProxiesSort>(
@@ -55,7 +73,9 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
           const Gap(8),
         ],
       ),
-      floatingActionButton: Column(
+      floatingActionButton: PlatformUtils.isWindows
+          ? null
+          : Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
