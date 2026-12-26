@@ -259,12 +259,28 @@ class HomeTitle extends ConsumerWidget {
         // decoded after the first frame, and until then flutter_svg lays out an empty box of the
         // given size. With the height alone that box had no width, so the title moved right when
         // the logo arrived (#2789).
-        Assets.images.logo.svg(width: 24, height: 24),
+        if (PlatformUtils.isWindows)
+          Container(
+            width: 24,
+            height: 24,
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.primaryContainer,
+              borderRadius: BorderRadius.circular(7),
+            ),
+            alignment: Alignment.center,
+            child: Icon(
+              Icons.water_drop_rounded,
+              size: 15,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+          )
+        else
+          Assets.images.logo.svg(width: 24, height: 24),
         const Gap(8),
         Text.rich(
           TextSpan(
             children: [
-              TextSpan(text: t.common.appTitle),
+              TextSpan(text: PlatformUtils.isWindows ? "SALMONIFY" : t.common.appTitle),
               const TextSpan(text: " "),
               const WidgetSpan(child: AppVersionLabel(), alignment: PlaceholderAlignment.middle),
             ],
