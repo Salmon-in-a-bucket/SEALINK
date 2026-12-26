@@ -24,6 +24,14 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      appBarTheme: PlatformUtils.isWindows
+          ? const AppBarTheme(
+              backgroundColor: Colors.transparent,
+              surfaceTintColor: Colors.transparent,
+              elevation: 0,
+              scrolledUnderElevation: 0,
+            )
+          : null,
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
       extensions: <ThemeExtension<dynamic>>{
