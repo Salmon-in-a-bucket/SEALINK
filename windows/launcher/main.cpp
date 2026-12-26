@@ -1,4 +1,4 @@
-// The portable zip's Hiddify.exe: starts app\Hiddify.exe beside it and passes its arguments on.
+// The portable zip's SALMONIFY.exe: starts the app's Hiddify.exe and passes its arguments on.
 //
 // The portable zip unpacks to
 //   Hiddify\Hiddify.exe   this launcher
