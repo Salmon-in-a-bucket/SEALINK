@@ -22,7 +22,9 @@ permissions:
   contents: write
 
 jobs:
+  # The Microsoft Store product identity and signing are owned by the upstream Hiddify publisher.
   sync:
+    if: github.repository == 'hiddify/hiddify-app'
     runs-on: windows-latest
     outputs:
       tag: ${{ steps.target.outputs.tag }}

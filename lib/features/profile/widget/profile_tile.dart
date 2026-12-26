@@ -97,11 +97,21 @@ class ProfileTile extends HookConsumerWidget {
 
     final card = Card(
       margin: EdgeInsets.zero,
+      color: PlatformUtils.isWindows ? theme.colorScheme.surfaceContainerLow.withValues(alpha: .76) : null,
+      surfaceTintColor: PlatformUtils.isWindows ? Colors.transparent : null,
       shape: RoundedRectangleBorder(
-        side: profile.active ? BorderSide(color: theme.colorScheme.outline) : BorderSide.none,
+        side: PlatformUtils.isWindows
+            ? BorderSide(
+                color: profile.active
+                    ? theme.colorScheme.primary.withValues(alpha: .42)
+                    : theme.colorScheme.outlineVariant.withValues(alpha: .36),
+              )
+            : profile.active
+            ? BorderSide(color: theme.colorScheme.outline)
+            : BorderSide.none,
         borderRadius: showLinks ? ProfileTileConst.topOnlyBorderRadius : ProfileTileConst.cardBorderRadius,
       ),
-      elevation: profile.active ? 0 : 1,
+      elevation: PlatformUtils.isWindows ? 0 : profile.active ? 0 : 1,
       child: IntrinsicHeight(
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),

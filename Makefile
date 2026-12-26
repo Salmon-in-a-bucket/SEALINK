@@ -309,21 +309,21 @@ android-aab-release:
 
 # fastforge runs `flutter build windows` itself before packing, which re-copies fresh
 # (unsigned) plugin DLLs over the signed Release tree. The pre-package hook signs the
-# tree again right before Inno Setup / msix read it, so every PE inside Setup.exe, the
-# MSIX and the portable zip carries a signature. WINDOWS_SIGN_BACKEND is exported by
+# tree again right before Inno Setup / the portable packer reads it, so every PE inside
+# Setup.exe and the portable zip carries a signature. WINDOWS_SIGN_BACKEND is exported by
 # windows/scripts/configure_windows_signing.ps1 (CI only; local builds stay unsigned).
 ifneq ($(WINDOWS_SIGN_BACKEND),)
 WINDOWS_PACKAGE_HOOK=--hook-pre=windows/scripts/sign_release_tree.sh
 endif
 
-windows-release: windows-zip-release windows-exe-release windows-msix-release
+windows-release: windows-zip-release windows-exe-release
 
 windows-validate:
 	flutter build windows --release --target $(TARGET) $(BUILD_ARGS)
 
-# The portable zip unpacks to Hiddify\Hiddify.exe (windows/launcher) and Hiddify\app\ (the
-# Release tree); the app keeps its data in Hiddify\data, so a new release replaces only app\.
-WINDOWS_PORTABLE_LAUNCHER=build/windows/x64/launcher/Release/HiddifyPortableLauncher.exe
+# The portable zip unpacks to SALMONIFY\SALMONIFY.exe (launcher) and SALMONIFY\app\ (the
+# app files); settings and profiles stay in SALMONIFY\data across portable updates.
+WINDOWS_PORTABLE_LAUNCHER=build/windows/x64/launcher/Release/SALMONIFYPortableLauncher.exe
 
 windows-zip-release:
 	fastforge package \
@@ -344,16 +344,16 @@ windows-zip-release:
 	$(YELLOW)Post-processing Windows portable$(DONE); \
 	cd "$$ZIP_DIR"; \
 	$(BLUE)Extracting and Repacking...$(DONE); \
-	mkdir -p Hiddify/app; \
-	unzip -q "$$ZIP_FILE" -d Hiddify/app/; \
+	mkdir -p SALMONIFY/app; \
+	unzip -q "$$ZIP_FILE" -d SALMONIFY/app/; \
 	rm "$$ZIP_FILE"; \
-	cp "$$LAUNCHER" Hiddify/Hiddify.exe; \
+	cp "$$LAUNCHER" SALMONIFY/SALMONIFY.exe; \
 	if command -v 7z > /dev/null 2>&1; then \
-	  7z a -tzip -bso0 -bsp0 "$$FILE_NAME.zip" Hiddify; \
+	  7z a -tzip -bso0 -bsp0 "$$FILE_NAME.zip" SALMONIFY; \
 	else \
-	  pwsh -NoProfile -Command "Compress-Archive -Path Hiddify -DestinationPath '$$FILE_NAME.zip' -Force"; \
+	  pwsh -NoProfile -Command "Compress-Archive -Path SALMONIFY -DestinationPath '$$FILE_NAME.zip' -Force"; \
 	fi; \
-	rm -rf Hiddify; \
+	rm -rf SALMONIFY; \
 	$(GREEN)Successful$(DONE)
 
 windows-exe-release:
@@ -365,6 +365,7 @@ windows-exe-release:
 	  --build-dart-define=sentry_dsn=$(SENTRY_DSN) --build-dart-define=commit=$(APP_COMMIT) --build-dart-define=commit_date=$(APP_COMMIT_DATE) --build-dart-define=beta=$(APP_BETA) \
 	  $(WINDOWS_PACKAGE_HOOK)
 
+# Upstream-only Store package: its manifest and publisher identity are not SALMONIFY's.
 windows-msix-release:
 	fastforge package \
 	  --platform windows \

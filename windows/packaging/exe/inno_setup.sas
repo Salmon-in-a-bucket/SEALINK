@@ -115,16 +115,16 @@ Name: "{userstartup}\{{DISPLAY_NAME}}"; Filename: "{app}\{{EXECUTABLE_NAME}}"; P
 Root: HKCU; Subkey: "Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers"; ValueName: "{app}\{{EXECUTABLE_NAME}}"; ValueType: none; Flags: deletevalue dontcreatekey noerror
 Root: HKLM; Subkey: "Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers"; ValueName: "{app}\{{EXECUTABLE_NAME}}"; ValueType: none; Flags: deletevalue dontcreatekey noerror
 
-; "Open with" Hiddify for .ovpn (OpenVPN), .conf (WireGuard) and .zip files: Explorer starts
-; Hiddify.exe with the file's path, and the app asks before adding it as a profile
+; "Open with" SALMONIFY for .ovpn (OpenVPN), .conf (WireGuard) and .zip files: Explorer starts
+; SALMONIFY.exe with the file's path, and the app asks before adding it as a profile
 ; (windows/runner/opened_files.cpp). Only offered, never made the default: .conf and .zip belong to
-; many programs, and an OpenVPN client may own .ovpn. The user makes Hiddify the default in Explorer.
-Root: HKA; Subkey: "Software\Classes\Hiddify.Profile"; ValueType: string; ValueName: ""; ValueData: "Hiddify profile"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\Hiddify.Profile\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{{EXECUTABLE_NAME}},0"
-Root: HKA; Subkey: "Software\Classes\Hiddify.Profile\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{{EXECUTABLE_NAME}}"" ""%1"""
-Root: HKA; Subkey: "Software\Classes\.ovpn\OpenWithProgids"; ValueType: string; ValueName: "Hiddify.Profile"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\.conf\OpenWithProgids"; ValueType: string; ValueName: "Hiddify.Profile"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\.zip\OpenWithProgids"; ValueType: string; ValueName: "Hiddify.Profile"; ValueData: ""; Flags: uninsdeletevalue
+; many programs, and an OpenVPN client may own .ovpn. The user makes SALMONIFY the default in Explorer.
+Root: HKA; Subkey: "Software\Classes\SALMONIFY.Profile"; ValueType: string; ValueName: ""; ValueData: "SALMONIFY profile"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SALMONIFY.Profile\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{{EXECUTABLE_NAME}},0"
+Root: HKA; Subkey: "Software\Classes\SALMONIFY.Profile\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{{EXECUTABLE_NAME}}"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\.ovpn\OpenWithProgids"; ValueType: string; ValueName: "SALMONIFY.Profile"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.conf\OpenWithProgids"; ValueType: string; ValueName: "SALMONIFY.Profile"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.zip\OpenWithProgids"; ValueType: string; ValueName: "SALMONIFY.Profile"; ValueData: ""; Flags: uninsdeletevalue
 
 [Run]
 ; shellexec: the app starts through ShellExecuteEx, as from Explorer. Should the app still need
@@ -140,7 +140,7 @@ Filename: "{app}\HiddifyCore.exe"; Parameters: "admin_bgservice killswitch relea
 Filename: "{app}\HiddifyCli.exe"; Parameters: "admin_bgservice killswitch release"; Flags: runhidden waituntilterminated skipifdoesntexist; RunOnceId: "KillSwitchReleaseCli"
 
 [UninstallDelete]
-Type: filesandordirs; Name: "{userappdata}\Hiddify"
+Type: filesandordirs; Name: "{userappdata}\SALMONIFY"
 
 [Code]
 // Stop/remove services via the Service Control Manager API.
@@ -265,11 +265,16 @@ begin
   end;
 end;
 
-function InitializeSetup(): Boolean;
+procedure CurStepChanged(CurStep: TSetupStep);
 begin
-  // Current elevated core service — stop only so binaries can be replaced on upgrade.
-  StopServiceByName('HiddifyAdminBG', False);
-  // Legacy name from older builds — stop and remove if still present.
-  StopServiceByName('HiddifyTunnelService', True);
-  Result := True;
+  // Run after the user has chosen the final {app} path. A fork can coexist with an upstream
+  // install, so stop only services whose registered app path belongs to this SALMONIFY install.
+  if CurStep = ssInstall then
+  begin
+    if ServiceRunsFromApp('HiddifyAdminBG') then
+      StopServiceByName('HiddifyAdminBG', False);
+    // Legacy name from older builds: remove it only when it belongs to this install as well.
+    if ServiceRunsFromApp('HiddifyTunnelService') then
+      StopServiceByName('HiddifyTunnelService', True);
+  end;
 end;

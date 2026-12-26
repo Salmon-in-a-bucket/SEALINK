@@ -10,6 +10,7 @@ import 'package:hiddify/features/profile/overview/profiles_notifier.dart';
 import 'package:hiddify/features/profile/overview/profiles_update_dialog.dart';
 import 'package:hiddify/features/profile/widget/profile_tile.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProfilesPage extends HookConsumerWidget {
@@ -46,6 +47,12 @@ class ProfilesPage extends HookConsumerWidget {
       appBar: AppBar(
         title: Text(t.pages.profiles.title),
         actions: [
+          if (PlatformUtils.isWindows)
+            TextButton.icon(
+              onPressed: () async => await ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile(),
+              label: Text(t.pages.profiles.add),
+              icon: const Icon(Icons.add_rounded, size: 18),
+            ),
           IconButton(
             onPressed: () => startProfilesUpdate(ref),
             icon: const Icon(Icons.sync_rounded),
@@ -64,14 +71,16 @@ class ProfilesPage extends HookConsumerWidget {
           const Gap(8),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () async => await ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile(),
-        label: Text(t.pages.profiles.add),
-        icon: const Icon(Icons.add_rounded),
-      ),
+      floatingActionButton: PlatformUtils.isWindows
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () async => await ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile(),
+              label: Text(t.pages.profiles.add),
+              icon: const Icon(Icons.add_rounded),
+            ),
       body: asyncProfiles.when(
         data: (data) => ReorderableListView.builder(
-          padding: const EdgeInsets.all(12).copyWith(bottom: 84),
+          padding: const EdgeInsets.all(12).copyWith(bottom: PlatformUtils.isWindows ? 12 : 84),
           buildDefaultDragHandles: false,
           // onReorderItem reports newIndex already adjusted for the dragged item's removal
           onReorderItem: (oldIndex, newIndex) =>
@@ -80,7 +89,13 @@ class ProfilesPage extends HookConsumerWidget {
             // the gap a separated list would put between items, kept on the item itself
             key: ValueKey(data[index].id),
             padding: EdgeInsets.only(bottom: index < data.length - 1 ? 12 : 0),
-            child: ProfileTile(profile: data[index], dragIndex: index),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: PlatformUtils.isWindows ? 980 : double.infinity),
+                child: ProfileTile(profile: data[index], dragIndex: index),
+              ),
+            ),
           ),
           itemCount: data.length,
         ),

@@ -194,8 +194,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # The MSIX ships CI-signed; windows-store-sync.yml replaces it with the Store-signed
-      # copy once the version uploaded in Partner Center is live.
+      # The SALMONIFY Windows workflow publishes only its fork-branded setup and portable ZIP.
+      # The upstream Store MSIX workflow is gated to the original Hiddify repository.
       - uses: ./.github/actions/publish-release
         with:
           tag: ${{ inputs.tag-name }}

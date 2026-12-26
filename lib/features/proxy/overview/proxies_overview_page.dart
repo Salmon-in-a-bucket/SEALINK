@@ -38,6 +38,24 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
       appBar: AppBar(
         title: Text(t.pages.proxies.title),
         actions: [
+          if (PlatformUtils.isWindows) ...[
+            if (proxies.value case final group?)
+              IconButton(
+                tooltip: t.pages.proxies.speedTest.title,
+                onPressed: () async {
+                  final count = group.items.where((e) => !e.isGroup && !e.resting).length;
+                  if (await ref.read(dialogNotifierProvider.notifier).showSpeedTest(count: count)) {
+                    await ref.read(proxiesOverviewNotifierProvider.notifier).speedTestAll();
+                  }
+                },
+                icon: const Icon(Icons.speed_rounded),
+              ),
+            TextButton.icon(
+              onPressed: () => ref.read(proxiesOverviewNotifierProvider.notifier).urlTest(proxies.value?.tag ?? "select"),
+              icon: const Icon(Icons.bolt_rounded, size: 18),
+              label: Text(t.pages.proxies.testDelay),
+            ),
+          ],
           // one filter: the profile's, which the core applies (keep top), and the list's "invalid"
           const ProxiesFilterAction(),
           PopupMenuButton<ProxiesSort>(
@@ -55,34 +73,36 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
           const Gap(8),
         ],
       ),
-      floatingActionButton: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          // the speed of the proxies listed: what it tests and the data it takes show first, and
-          // it starts from there
-          if (proxies.value case final group?)
-            FloatingActionButton.small(
-              heroTag: 'upload-test',
-              onPressed: () async {
-                final count = group.items.where((e) => !e.isGroup && !e.resting).length;
-                if (await ref.read(dialogNotifierProvider.notifier).showSpeedTest(count: count)) {
-                  await ref.read(proxiesOverviewNotifierProvider.notifier).speedTestAll();
-                }
-              },
-              tooltip: t.pages.proxies.speedTest.title,
-              child: const Icon(Icons.speed_rounded),
+      floatingActionButton: PlatformUtils.isWindows
+          ? null
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                // the speed of the proxies listed: what it tests and the data it takes show first, and
+                // it starts from there
+                if (proxies.value case final group?)
+                  FloatingActionButton.small(
+                    heroTag: 'upload-test',
+                    onPressed: () async {
+                      final count = group.items.where((e) => !e.isGroup && !e.resting).length;
+                      if (await ref.read(dialogNotifierProvider.notifier).showSpeedTest(count: count)) {
+                        await ref.read(proxiesOverviewNotifierProvider.notifier).speedTestAll();
+                      }
+                    },
+                    tooltip: t.pages.proxies.speedTest.title,
+                    child: const Icon(Icons.speed_rounded),
+                  ),
+                const Gap(12),
+                FloatingActionButton(
+                  // the group shown: the main one, or a routing rule's
+                  onPressed: () async =>
+                      await ref.read(proxiesOverviewNotifierProvider.notifier).urlTest(proxies.value?.tag ?? "select"),
+                  tooltip: t.pages.proxies.testDelay,
+                  child: const Icon(Icons.bolt_rounded),
+                ),
+              ],
             ),
-          const Gap(12),
-          FloatingActionButton(
-            // the group shown: the main one, or a routing rule's
-            onPressed: () async =>
-                await ref.read(proxiesOverviewNotifierProvider.notifier).urlTest(proxies.value?.tag ?? "select"),
-            tooltip: t.pages.proxies.testDelay,
-            child: const Icon(Icons.bolt_rounded),
-          ),
-        ],
-      ),
       body: proxies.when(
         data: (group) => group != null
             ? LayoutBuilder(
@@ -102,7 +122,9 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
                     itemCount: items.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: crossAxisCount,
-                      mainAxisExtent: 72,
+                      mainAxisExtent: PlatformUtils.isWindows ? 76 : 72,
+                      crossAxisSpacing: PlatformUtils.isWindows ? 12 : 0,
+                      mainAxisSpacing: PlatformUtils.isWindows ? 8 : 0,
                     ),
                     itemBuilder: (context, index) {
                       final proxy = items[index];

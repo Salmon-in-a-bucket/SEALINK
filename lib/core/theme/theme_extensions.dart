@@ -11,6 +11,11 @@ class ConnectionButtonTheme extends ThemeExtension<ConnectionButtonTheme> {
     connectedColor: Color(0xFF44a334),
   );
 
+  static const ConnectionButtonTheme salmonify = ConnectionButtonTheme(
+    idleColor: Color(0xFF315B43),
+    connectedColor: Color(0xFF72D49A),
+  );
+
   @override
   ThemeExtension<ConnectionButtonTheme> copyWith({Color? idleColor, Color? connectedColor}) => ConnectionButtonTheme(
     idleColor: idleColor ?? this.idleColor,

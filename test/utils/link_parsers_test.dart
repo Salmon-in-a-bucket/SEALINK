@@ -46,6 +46,20 @@ void main() {
     });
   });
 
+  group("LinkParser.deep - salmonify scheme", () {
+    test("parses the app's own install link", () {
+      final link = LinkParser.deep("salmonify://install-config?url=https%3A%2F%2Fsub.com%2Fx#SALMONIFY");
+      expect(link, isNotNull);
+      expect(link!.url, equals("https://sub.com/x"));
+      expect(link.name, equals("SALMONIFY"));
+    });
+
+    test("registers SALMONIFY without claiming the Hiddify scheme", () {
+      expect(LinkParser.protocols, contains("salmonify"));
+      expect(LinkParser.protocols, isNot(contains("hiddify")));
+    });
+  });
+
   group("LinkParser.deep - other panel schemes", () {
     test("v2ray with a url param", () {
       final link = LinkParser.deep("v2ray://install?url=https%3A%2F%2Fsub.com%2Fx&name=Sub");

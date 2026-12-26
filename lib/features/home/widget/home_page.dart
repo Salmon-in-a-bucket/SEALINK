@@ -15,6 +15,7 @@ import 'package:hiddify/features/profile/widget/profile_tile.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_card.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_delay_indicator.dart';
 import 'package:hiddify/gen/assets.gen.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sliver_tools/sliver_tools.dart';
@@ -31,6 +32,10 @@ class HomePage extends HookConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: PlatformUtils.isWindows ? Colors.transparent : null,
+        surfaceTintColor: PlatformUtils.isWindows ? Colors.transparent : null,
+        elevation: PlatformUtils.isWindows ? 0 : null,
+        scrolledUnderElevation: PlatformUtils.isWindows ? 0 : null,
         // leading: (RootScaffold.stateKey.currentState?.hasDrawer ?? false) && showDrawerButton(context)
         //     ? DrawerButton(
         //         onPressed: () {
@@ -75,8 +80,8 @@ class HomePage extends HookConsumerWidget {
           const Gap(8),
         ],
       ),
-      // The sky and the map are drawn once into their own layer: a ripple or a label changing on
-      // the page no longer redraws the whole map image under it.
+      // The ambient background is painted once into its own layer, so changing a label or
+      // animating the connection control does not redraw the background.
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -86,40 +91,55 @@ class HomePage extends HookConsumerWidget {
                 // A sky behind the connect button, as at an eclipse: in dark mode a touch lighter round
                 // the button, fading to the theme's own dark; in light mode brightest there, a touch
                 // darker towards the edges. Both barely there, centred on where the button sits.
-                gradient: theme.brightness == Brightness.dark
+                gradient: PlatformUtils.isWindows
                     ? RadialGradient(
-                        center: const Alignment(0, -.15),
-                        radius: .85,
+                        center: const Alignment(0, -.2),
+                        radius: 1.15,
                         colors: [
-                          Colors.white.withValues(alpha: .045),
-                          Colors.white.withValues(alpha: .015),
-                          Colors.white.withValues(alpha: 0),
+                          theme.colorScheme.primary.withValues(
+                            alpha: theme.brightness == Brightness.dark ? .13 : .09,
+                          ),
+                          theme.colorScheme.surface.withValues(alpha: 0),
+                          theme.colorScheme.surface,
                         ],
-                        stops: const [0, .45, 1],
+                        stops: const [0, .52, 1],
                       )
-                    // one smooth fall from the centre: the dark band that followed the light one drew a
-                    // visible ring round the button, sharpest where the renderer does not dither
-                    : RadialGradient(
-                        center: const Alignment(0, -.15),
-                        radius: 1.1,
-                        colors: [
-                          Colors.white.withValues(alpha: .4),
-                          Colors.white.withValues(alpha: .12),
-                          Colors.white.withValues(alpha: 0),
-                        ],
-                        stops: const [0, .45, 1],
+                    : theme.brightness == Brightness.dark
+                        ? RadialGradient(
+                            center: const Alignment(0, -.15),
+                            radius: .85,
+                            colors: [
+                              Colors.white.withValues(alpha: .045),
+                              Colors.white.withValues(alpha: .015),
+                              Colors.white.withValues(alpha: 0),
+                            ],
+                            stops: const [0, .45, 1],
+                          )
+                        // One smooth fall from the centre: the dark band that followed the light one drew a
+                        // visible ring round the button, sharpest where the renderer does not dither.
+                        : RadialGradient(
+                            center: const Alignment(0, -.15),
+                            radius: 1.1,
+                            colors: [
+                              Colors.white.withValues(alpha: .4),
+                              Colors.white.withValues(alpha: .12),
+                              Colors.white.withValues(alpha: 0),
+                            ],
+                            stops: const [0, .45, 1],
+                          ),
+                image: PlatformUtils.isWindows
+                    ? null
+                    : DecorationImage(
+                        image: const AssetImage('assets/images/world_map.png'),
+                        fit: BoxFit.cover,
+                        opacity: 0.09,
+                        colorFilter: theme.brightness == Brightness.dark
+                            ? ColorFilter.mode(Colors.white.withValues(alpha: .15), BlendMode.srcIn)
+                            : ColorFilter.mode(
+                                Colors.grey.withValues(alpha: 1),
+                                BlendMode.srcATop,
+                              ),
                       ),
-                image: DecorationImage(
-                  image: const AssetImage('assets/images/world_map.png'), // Replace with your image path
-                  fit: BoxFit.cover,
-                  opacity: 0.09,
-                  colorFilter: theme.brightness == Brightness.dark
-                      ? ColorFilter.mode(Colors.white.withValues(alpha: .15), BlendMode.srcIn) //
-                      : ColorFilter.mode(
-                          Colors.grey.withValues(alpha: 1),
-                          BlendMode.srcATop,
-                        ), // Apply white tint in dark mode
-                ),
               ),
             ),
           ),
@@ -134,8 +154,8 @@ class HomePage extends HookConsumerWidget {
               children: [
                 Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: 600, // Set the maximum width here
+                    constraints: BoxConstraints(
+                      maxWidth: PlatformUtils.isWindows ? 760 : 600,
                     ),
                     // The page does not move under the finger: no bounce (iOS) or stretch (Android) when it
                     // fits the screen. It still scrolls, without them, when it does not (a small screen or a
@@ -254,12 +274,28 @@ class HomeTitle extends ConsumerWidget {
         // decoded after the first frame, and until then flutter_svg lays out an empty box of the
         // given size. With the height alone that box had no width, so the title moved right when
         // the logo arrived (#2789).
-        Assets.images.logo.svg(width: 24, height: 24),
+        if (PlatformUtils.isWindows)
+          Container(
+            width: 24,
+            height: 24,
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.primaryContainer,
+              borderRadius: BorderRadius.circular(7),
+            ),
+            alignment: Alignment.center,
+            child: Icon(
+              Icons.water_drop_rounded,
+              size: 15,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+          )
+        else
+          Assets.images.logo.svg(width: 24, height: 24),
         const Gap(8),
         Text.rich(
           TextSpan(
             children: [
-              TextSpan(text: t.common.appTitle),
+              TextSpan(text: PlatformUtils.isWindows ? "SALMONIFY" : t.common.appTitle),
               const TextSpan(text: " "),
               const WidgetSpan(child: AppVersionLabel(), alignment: PlaceholderAlignment.middle),
             ],

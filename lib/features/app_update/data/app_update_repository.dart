@@ -9,6 +9,7 @@ import 'package:hiddify/features/app_update/model/app_update_failure.dart';
 import 'package:hiddify/features/app_update/model/release_order.dart';
 import 'package:hiddify/features/app_update/model/remote_version_entity.dart';
 import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:version/version.dart';
 
@@ -35,7 +36,10 @@ class AppUpdateRepositoryImpl with ExceptionHandler, InfraLogger implements AppU
       if (!release.allowCustomUpdateChecker) {
         throw Exception("custom update checkers are not supported");
       }
-      final response = await fetch(Constants.githubReleasesApiUrl);
+      final releasesUrl = PlatformUtils.isWindows
+          ? "https://api.github.com/repos/Salmon-in-a-bucket/SEALINK/releases"
+          : Constants.githubReleasesApiUrl;
+      final response = await fetch(releasesUrl);
       if (response.statusCode != 200) {
         loggy.warning("failed to fetch latest version info: HTTP ${response.statusCode}");
         return left(const AppUpdateFailure.unexpected());

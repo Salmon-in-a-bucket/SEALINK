@@ -39,6 +39,7 @@ import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:upgrader/upgrader.dart';
+import 'package:window_manager/window_manager.dart';
 
 bool _debugAccessibility = false;
 bool isOnPauseCalled = false;
@@ -201,7 +202,7 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
                 themeMode: themeMode.flutterThemeMode,
                 theme: theme.lightTheme(systemColors?.light),
                 darkTheme: theme.darkTheme(systemColors?.dark),
-                title: Constants.appName,
+                title: PlatformUtils.isWindows ? 'SALMONIFY' : Constants.appName,
                 builder: (context, child) {
                   final theme = Theme.of(context);
                   // flutter_markdown_plus and window_manager still read the theme of
@@ -230,8 +231,46 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
                       ],
                     ),
                   );
+                  final framedContent = PlatformUtils.isWindows
+                      ? DragToResizeArea(
+                          child: Column(
+                            children: [
+                              SizedBox(
+                                height: kWindowCaptionHeight,
+                                child: WindowCaption(
+                                  brightness: theme.brightness,
+                                  backgroundColor: theme.colorScheme.surfaceContainerLow,
+                                  title: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Container(
+                                        width: 8,
+                                        height: 8,
+                                        decoration: const BoxDecoration(
+                                          color: Color(0xFFA8E6C2),
+                                          shape: BoxShape.circle,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Text(
+                                        "SALMONIFY",
+                                        style: theme.textTheme.labelLarge?.copyWith(
+                                          color: theme.colorScheme.onSurface,
+                                          fontWeight: FontWeight.w800,
+                                          letterSpacing: 1.1,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              Expanded(child: content),
+                            ],
+                          ),
+                        )
+                      : content;
                   if (kDebugMode && _debugAccessibility) {
-                    return AccessibilityTools(checkFontOverflows: true, child: content);
+                    return AccessibilityTools(checkFontOverflows: true, child: framedContent);
                   }
                   return AnnotatedRegion<SystemUiOverlayStyle>(
                     // The page draws behind the bars, but with 3-button navigation, and with
@@ -247,7 +286,7 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
                           ? Brightness.light
                           : Brightness.dark,
                     ),
-                    child: content,
+                    child: framedContent,
                   );
                 },
               ),

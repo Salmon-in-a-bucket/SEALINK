@@ -4,7 +4,7 @@ project(hiddify LANGUAGES CXX)
 
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
-set(BINARY_NAME "Hiddify")
+set(BINARY_NAME "SALMONIFY")
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
 # versions of CMake.
@@ -111,7 +111,7 @@ install(FILES "../hiddify-core/bin/HiddifyCoreEngine.exe" DESTINATION "${CMAKE_I
 COMPONENT Runtime OPTIONAL)
 
 # The Visual C++ runtime (msvcp140.dll, vcruntime140*.dll) of the compiler that built the app, next to
-# Hiddify.exe, so it runs where the redistributable is missing or older. It must come from this
+# SALMONIFY.exe, so it runs where the redistributable is missing or older. It must come from this
 # toolset: code built with MSVC 14.40 or later needs msvcp140.dll 14.40 or later (an older one crashes
 # on the first std::mutex lock), and a DLL beside the exe is loaded before the system's.
 set(CMAKE_INSTALL_SYSTEM_RUNTIME_DESTINATION "${INSTALL_BUNDLE_LIB_DIR}")

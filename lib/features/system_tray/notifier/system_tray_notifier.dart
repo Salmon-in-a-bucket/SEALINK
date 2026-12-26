@@ -389,7 +389,8 @@ class SystemTrayNotifier extends _$SystemTrayNotifier with TrayListener, AppLogg
     required DesktopBadgeStatus badge,
     required String mode,
   }) {
-    final r = "${Constants.appName} - ${connection.present(t)}";
+    final appName = PlatformUtils.isWindows ? "SALMONIFY" : Constants.appName;
+    final r = "$appName - ${connection.present(t)}";
     if (badge == DesktopBadgeStatus.ok) {
       return '$r ($mode) : ${urlTestDelay}ms';
     }
