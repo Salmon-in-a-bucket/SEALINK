@@ -70,6 +70,20 @@ Record the Windows version, display scaling, commit SHA, workflow run URL and ex
 
 The preview workflow validates the portable ZIP only. The separate general Windows release workflow on this branch still contains upstream Hiddify/MSIX packaging steps and Hiddify-named release outputs. Do not use that workflow to publish a SALMONIFY release until its installer, artifact names, signing configuration and release metadata have been reconciled and tested. The preview workflow passing does not validate the installer workflow.
 
+## Windows identity audit
+
+The Windows shell and the installer identities are separate layers. The current portable preview deliberately keeps the Flutter runner executable named `Hiddify.exe` inside `app/`; the top-level `SALMONIFY.exe` launcher starts that exact path. This avoids breaking the existing Flutter/CMake output and launcher contract. Do not rename the inner executable unless the CMake target, launcher path, packaging scripts and validation checks are changed together.
+
+The visible application window, app title, About page, system-tray tooltip, mutex/window lookup identity and Windows executable version-resource fields now use SALMONIFY branding. The version resource keeps `OriginalFilename=Hiddify.exe`, because that is still the actual inner executable filename. The launcher continues to use the shared Windows app icon asset at `windows/runner/resources/app_icon.ico`; a separate SALMONIFY icon asset has not yet been introduced.
+
+The general installer pipeline is not yet a SALMONIFY release pipeline:
+
+- `windows/packaging/exe/make_config.yaml` still defines Hiddify as the setup display name and publisher, and uses the upstream Hiddify publisher URL and install directory.
+- `windows/packaging/msix/make_config.yaml` still carries the Hiddify Store display name, publisher display name, package identity, execution alias and protocol activation identity. These values are coupled to the Microsoft Partner Center product identity and signing publisher; changing them blindly can make an MSIX un-installable or un-publishable.
+- `.github/workflows/build-windows.yml` still collects artifacts under Hiddify filenames. The preview workflow is separate and does not exercise this installer/signing path.
+
+Before enabling installer releases, decide whether SALMONIFY will have its own Microsoft Store product identity and trusted signing publisher. Then update the installer metadata, package identity, file associations, execution alias, output names, release URLs and signing workflow as one reviewed change. Until that is done, use only the clearly labelled unsigned portable preview for controlled testing.
+
 ## Release gate
 
 A preview becomes a release candidate only after all of the following are true:
