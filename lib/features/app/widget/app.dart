@@ -36,6 +36,7 @@ import 'package:hiddify/features/system_tray/notifier/system_tray_notifier.dart'
 import 'package:hiddify/features/window/widget/salmonify_window_caption.dart';
 import 'package:hiddify/features/window/widget/window_wrapper.dart';
 import 'package:hiddify/hiddifycore/hiddify_core_service_provider.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -202,7 +203,7 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
                 themeMode: themeMode.flutterThemeMode,
                 theme: theme.lightTheme(systemColors?.light),
                 darkTheme: theme.darkTheme(systemColors?.dark),
-                title: Constants.appName,
+                title: PlatformUtils.isWindows ? 'SALMONIFY' : Constants.appName,
                 builder: (context, child) {
                   final theme = Theme.of(context);
                   // flutter_markdown_plus and window_manager still read the theme of
