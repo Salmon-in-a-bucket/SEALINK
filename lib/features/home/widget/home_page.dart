@@ -158,7 +158,9 @@ class HomePage extends HookConsumerWidget {
                                       isMain: true,
                                       margin: EdgeInsets.zero,
                                     ),
-                                  _ => null,
+                                  AsyncData(value: null) => null,
+                                  AsyncError(:final error) => Text(t.presentShortError(error)),
+                                  _ => const Center(child: CircularProgressIndicator()),
                                 };
                                 return SliverToBoxAdapter(
                                   child: _WindowsHomeDashboard(

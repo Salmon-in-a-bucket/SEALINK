@@ -350,3 +350,10 @@ Windows uses the SALMONIFY forest-and-mint color scheme from
 platforms retain their existing system or fallback colors. The connection button reads its idle
 and connected colors from `ConnectionButtonTheme`, so the Windows-specific accent follows the
 same palette without changing the connection state machine or the core's behavior.
+
+
+The Windows home route uses a two-column dashboard when the content area is at least 900 logical
+pixels wide. The left panel contains the active profile and any forwarding warning; the right panel
+contains the existing connection control, measured delay and active route. The layout falls back
+to the original compact view at narrower widths. A first-run Windows window opens at 1280 × 800
+logical pixels; saved window sizes are not overwritten.
