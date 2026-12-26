@@ -1,6 +1,6 @@
 # The launcher at the top of the portable zip (see main.cpp). It is built with the app but not
 # installed into the Release tree, so Setup.exe and the MSIX do not carry it; the Makefile's
-# windows-zip-release target copies it into the zip as Hiddify.exe.
+# windows-zip-release target copies it into the zip as SALMONIFY.exe.
 cmake_minimum_required(VERSION 3.14)
 project(portable_launcher LANGUAGES CXX)
 
