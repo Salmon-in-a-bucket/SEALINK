@@ -70,7 +70,12 @@ class WindowNotifier extends _$WindowNotifier with AppLogger {
     loggy.debug("window state. silent start: ${silentStart ? "Enabled" : "Disabled"}");
 
     await windowManager.waitUntilReadyToShow(
-      WindowOptions(size: size, center: !isWindowVisible, minimumSize: minimumWindowSize),
+      WindowOptions(
+        size: size,
+        center: !isWindowVisible,
+        minimumSize: minimumWindowSize,
+        titleBarStyle: PlatformUtils.isWindows ? TitleBarStyle.hidden : TitleBarStyle.normal,
+      ),
     );
     if (isWindowVisible) {
       await windowManager.setPosition(position);
