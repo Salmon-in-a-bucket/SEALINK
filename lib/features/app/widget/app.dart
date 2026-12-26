@@ -34,6 +34,7 @@ import 'package:hiddify/features/profile/overview/profiles_update_dialog.dart';
 import 'package:hiddify/features/shortcut/shortcut_wrapper.dart';
 import 'package:hiddify/features/system_tray/notifier/system_tray_notifier.dart';
 import 'package:hiddify/features/window/widget/window_wrapper.dart';
+import 'package:hiddify/features/window/widget/salmonify_window_caption.dart';
 import 'package:hiddify/hiddifycore/hiddify_core_service_provider.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -230,8 +231,18 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
                       ],
                     ),
                   );
+                  // The Windows caption replaces the native title bar only on Windows.
+                  // Its close button still sends a normal close request through WindowWrapper.
+                  final appContent = PlatformUtils.isWindows
+                      ? Column(
+                          children: [
+                            const SalmonifyWindowCaption(),
+                            Expanded(child: content),
+                          ],
+                        )
+                      : content;
                   if (kDebugMode && _debugAccessibility) {
-                    return AccessibilityTools(checkFontOverflows: true, child: content);
+                    return AccessibilityTools(checkFontOverflows: true, child: appContent);
                   }
                   return AnnotatedRegion<SystemUiOverlayStyle>(
                     // The page draws behind the bars, but with 3-button navigation, and with
@@ -247,7 +258,7 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
                           ? Brightness.light
                           : Brightness.dark,
                     ),
-                    child: content,
+                    child: appContent,
                   );
                 },
               ),

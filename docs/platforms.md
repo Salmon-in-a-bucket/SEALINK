@@ -307,6 +307,15 @@ the submodule with `make build-ios-libs`.
   without a Screenshot backend the screen QR reads the whole X11 screen itself (`LinuxScreenCapture`);
   on Wayland it needs the portal.
 
+## SALMONIFY Windows caption
+
+On Windows, `WindowNotifier.initWindowState` hides the native title bar and
+`SalmonifyWindowCaption` draws a compact Windows 11 caption with the SALMONIFY wordmark and
+native minimize, maximize/snap-layout and close controls. The caption is added by the
+`MaterialApp.router` builder only on Windows; other platforms keep their native decorations.
+The close button still goes through `WindowWrapper.onWindowClose`, so the user's existing
+close-to-tray / ask / exit preference remains in force.
+
 ## Desktop window: tray, Dock and taskbar
 
 - Hiding the window (close to tray, silent start) goes through `WindowNotifier.hide`, and every way

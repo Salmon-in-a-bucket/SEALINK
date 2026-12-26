@@ -70,7 +70,14 @@ class WindowNotifier extends _$WindowNotifier with AppLogger {
     loggy.debug("window state. silent start: ${silentStart ? "Enabled" : "Disabled"}");
 
     await windowManager.waitUntilReadyToShow(
-      WindowOptions(size: size, center: !isWindowVisible, minimumSize: minimumWindowSize),
+      WindowOptions(
+        size: size,
+        center: !isWindowVisible,
+        minimumSize: minimumWindowSize,
+        // Let Flutter draw the branded Windows 11 caption; other desktop platforms keep
+        // their native title bars.
+        titleBarStyle: PlatformUtils.isWindows ? TitleBarStyle.hidden : null,
+      ),
     );
     if (isWindowVisible) {
       await windowManager.setPosition(position);
