@@ -119,12 +119,12 @@ Root: HKLM; Subkey: "Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags
 ; SALMONIFY.exe with the file's path, and the app asks before adding it as a profile
 ; (windows/runner/opened_files.cpp). Only offered, never made the default: .conf and .zip belong to
 ; many programs, and an OpenVPN client may own .ovpn. The user makes SALMONIFY the default in Explorer.
-Root: HKA; Subkey: "Software\Classes\Hiddify.Profile"; ValueType: string; ValueName: ""; ValueData: "Hiddify profile"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\Hiddify.Profile\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{{EXECUTABLE_NAME}},0"
-Root: HKA; Subkey: "Software\Classes\Hiddify.Profile\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{{EXECUTABLE_NAME}}"" ""%1"""
-Root: HKA; Subkey: "Software\Classes\.ovpn\OpenWithProgids"; ValueType: string; ValueName: "Hiddify.Profile"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\.conf\OpenWithProgids"; ValueType: string; ValueName: "Hiddify.Profile"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\.zip\OpenWithProgids"; ValueType: string; ValueName: "Hiddify.Profile"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\SALMONIFY.Profile"; ValueType: string; ValueName: ""; ValueData: "SALMONIFY profile"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SALMONIFY.Profile\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{{EXECUTABLE_NAME}},0"
+Root: HKA; Subkey: "Software\Classes\SALMONIFY.Profile\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{{EXECUTABLE_NAME}}"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\.ovpn\OpenWithProgids"; ValueType: string; ValueName: "SALMONIFY.Profile"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.conf\OpenWithProgids"; ValueType: string; ValueName: "SALMONIFY.Profile"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.zip\OpenWithProgids"; ValueType: string; ValueName: "SALMONIFY.Profile"; ValueData: ""; Flags: uninsdeletevalue
 
 [Run]
 ; shellexec: the app starts through ShellExecuteEx, as from Explorer. Should the app still need
