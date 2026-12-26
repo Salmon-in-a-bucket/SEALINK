@@ -109,3 +109,17 @@ A preview becomes a release candidate only after all of the following are true:
 6. The release notes clearly identify this as an independent Hiddify-based fork and document its upstream components and licenses.
 
 Until those checks pass, keep the artifact labelled **unsigned preview**.
+
+
+## Installer script safety findings
+
+A source review of `windows/packaging/exe/inno_setup.sas` found additional Hiddify-coupled behavior beyond the visible setup metadata:
+
+- The installer removes legacy `{app}\\core` and `HiddifyCli.exe` paths during installation. These paths must be checked against the actual SALMONIFY package layout before any reuse.
+- It registers the `.ovpn`, `.conf` and `.zip` open-with association under the Hiddify profile ProgID. SALMONIFY must use a distinct ProgID and must not overwrite Hiddify's association keys.
+- Its uninstall section deletes `%AppData%\\Hiddify`, which is user data owned by the upstream application. A SALMONIFY uninstaller must never delete that directory.
+- Its uninstall code inspects, stops and deletes the `HiddifyAdminBG` service, removes the Hiddify VPN Service directory and edits the shared Hiddify AdminBgService app-path marker. Its setup initialization also stops the legacy `HiddifyTunnelService`. These operations are not safe to copy into a side-by-side SALMONIFY installer.
+
+The service lifecycle must be traced through the actual bundled core before deciding whether SALMONIFY needs its own service identity or whether a shared service is intentionally supported. Until that dependency is mapped, do not rename service identifiers speculatively and do not ship an installer that stops or deletes upstream Hiddify services. A safe installer requires explicit ownership checks for every service, registry key, file association and data directory it changes.
+
+This review is static source inspection only. No installer was built or executed, and no Windows install/upgrade/uninstall test has been performed.
