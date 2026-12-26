@@ -62,76 +62,76 @@ class SettingsPage extends HookConsumerWidget {
     final settingsList = ListView(
       padding: PlatformUtils.isWindows ? const EdgeInsets.symmetric(vertical: 16, horizontal: 12) : null,
       children: [
-          // TipCard(message: t.settings.experimentalMsg),
-          SettingsSection(
-            title: t.pages.settings.general.title,
-            icon: Icons.layers_rounded,
-            namedLocation: context.namedLocation('general'),
-          ),
-          SettingsSection(
-            title: t.pages.settings.subscription.title,
-            icon: Icons.badge_rounded,
-            subtitle: Text(t.pages.settings.subscription.subtitle),
-            namedLocation: context.namedLocation('subscriptionOptions'),
-          ),
-          const ChainSection(),
-          const KillSwitchSection(),
-          SettingsSection(
-            title: t.pages.settings.autoSelect.title,
-            icon: Icons.auto_awesome_rounded,
-            subtitle: Text(ref.watch(ConfigOptions.defaultProxy).present(t)),
-            namedLocation: context.namedLocation('autoSelect'),
-          ),
-          SettingsSection(
-            title: t.pages.settings.routing.title,
-            icon: Icons.route_rounded,
-            namedLocation: context.namedLocation('routingOptions'),
-          ),
-          SettingsSection(
-            title: t.pages.settings.dns.title,
-            icon: Icons.dns_rounded,
-            namedLocation: context.namedLocation('dnsOptions'),
-          ),
-          SettingsSection(
-            title: t.pages.settings.inbound.title,
-            icon: Icons.input_rounded,
-            namedLocation: context.namedLocation('inboundOptions'),
-          ),
-          SettingsSection(
-            title: t.pages.settings.tlsTricks.title,
-            icon: Icons.content_cut_rounded,
-            namedLocation: context.namedLocation('tlsTricks'),
-          ),
-          SettingsSection(
-            title: t.pages.settings.advanced.title,
-            icon: Icons.construction_rounded,
-            subtitle: Text(t.pages.settings.advanced.subtitle),
-            namedLocation: context.namedLocation('advanced'),
-          ),
-          if ((PlatformUtils.isIOS || PlatformUtils.isMacOS) &&
-              ref.watch(hiddifyCoreServiceProvider).core.hasVpnProfile)
-            Material(
-              child: ListTile(
-                title: Text(t.pages.settings.resetTunnel),
-                leading: const Icon(Icons.autorenew_rounded),
-                onTap: () async {
-                  await ref.read(resetTunnelNotifierProvider.notifier).run();
-                },
-              ),
+        // TipCard(message: t.settings.experimentalMsg),
+        SettingsSection(
+          title: t.pages.settings.general.title,
+          icon: Icons.layers_rounded,
+          namedLocation: context.namedLocation('general'),
+        ),
+        SettingsSection(
+          title: t.pages.settings.subscription.title,
+          icon: Icons.badge_rounded,
+          subtitle: Text(t.pages.settings.subscription.subtitle),
+          namedLocation: context.namedLocation('subscriptionOptions'),
+        ),
+        const ChainSection(),
+        const KillSwitchSection(),
+        SettingsSection(
+          title: t.pages.settings.autoSelect.title,
+          icon: Icons.auto_awesome_rounded,
+          subtitle: Text(ref.watch(ConfigOptions.defaultProxy).present(t)),
+          namedLocation: context.namedLocation('autoSelect'),
+        ),
+        SettingsSection(
+          title: t.pages.settings.routing.title,
+          icon: Icons.route_rounded,
+          namedLocation: context.namedLocation('routingOptions'),
+        ),
+        SettingsSection(
+          title: t.pages.settings.dns.title,
+          icon: Icons.dns_rounded,
+          namedLocation: context.namedLocation('dnsOptions'),
+        ),
+        SettingsSection(
+          title: t.pages.settings.inbound.title,
+          icon: Icons.input_rounded,
+          namedLocation: context.namedLocation('inboundOptions'),
+        ),
+        SettingsSection(
+          title: t.pages.settings.tlsTricks.title,
+          icon: Icons.content_cut_rounded,
+          namedLocation: context.namedLocation('tlsTricks'),
+        ),
+        SettingsSection(
+          title: t.pages.settings.advanced.title,
+          icon: Icons.construction_rounded,
+          subtitle: Text(t.pages.settings.advanced.subtitle),
+          namedLocation: context.namedLocation('advanced'),
+        ),
+        if ((PlatformUtils.isIOS || PlatformUtils.isMacOS) &&
+            ref.watch(hiddifyCoreServiceProvider).core.hasVpnProfile)
+          Material(
+            child: ListTile(
+              title: Text(t.pages.settings.resetTunnel),
+              leading: const Icon(Icons.autorenew_rounded),
+              onTap: () async {
+                await ref.read(resetTunnelNotifierProvider.notifier).run();
+              },
             ),
-          if (Breakpoint(context).isMobile()) ...[
-            SettingsSection(
-              title: t.pages.logs.title,
-              icon: Icons.description_rounded,
-              namedLocation: context.namedLocation('logs'),
-            ),
-            SettingsSection(
-              title: t.pages.about.title,
-              icon: Icons.info_rounded,
-              namedLocation: context.namedLocation('about'),
-            ),
-          ],
+          ),
+        if (Breakpoint(context).isMobile()) ...[
+          SettingsSection(
+            title: t.pages.logs.title,
+            icon: Icons.description_rounded,
+            namedLocation: context.namedLocation('logs'),
+          ),
+          SettingsSection(
+            title: t.pages.about.title,
+            icon: Icons.info_rounded,
+            namedLocation: context.namedLocation('about'),
+          ),
         ],
+      ],
     );
 
     return Scaffold(
