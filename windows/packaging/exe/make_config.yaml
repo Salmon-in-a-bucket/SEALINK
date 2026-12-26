@@ -2,6 +2,7 @@ app_id: AD6E8D0A-5B46-4BBF-9A50-3F6A2C0E71D4
 publisher_name: Salmon-in-a-bucket
 publisher_url: https://github.com/Salmon-in-a-bucket/SEALINK
 display_name: SALMONIFY
+executable_name: SALMONIFY.exe
 create_desktop_icon: true
 install_dir_name: "{autopf64}\\SALMONIFY"
 setup_icon_file: windows\runner\resources\app_icon.ico
