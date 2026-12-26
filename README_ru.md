@@ -5,7 +5,8 @@
 </div>
 <br>
 
-<p align="center"><img src="https://raw.githubusercontent.com/hiddify/hiddify.com/main/docs/assets/hiddify-app-logo.svg" width=56% alt="Hiddify" /></p>
+<h1 align="center">SALMONIFY</h1>
+<p align="center">Настольный форк Hiddify для Windows, основанный на открытом Flutter-клиенте и ядре sing-box.</p>
 <br>
 
 <div align="center">
@@ -15,9 +16,9 @@
 
 </div>
 
-## Что такое приложение Hiddify?
+## Что такое SALMONIFY?
 
-Приложение Hiddify — бесплатный прокси- и VPN-клиент для **Android, iOS, Windows, macOS и Linux** с открытым исходным кодом и без рекламы. Оно основано на [sing-box](https://github.com/SagerNet/sing-box) и поддерживает почти все протоколы и форматы подписок, поэтому работает с любой панелью управления прокси, включая [Hiddify Manager](https://github.com/hiddify/Hiddify-Manager).
+SALMONIFY — форк бесплатного клиента Hiddify с приоритетом на Windows. В этом репозитории перерабатываются интерфейс и упаковка для Windows 11, при этом сохраняются исходный Flutter-клиент и ядро sing-box. Описанные ниже протоколы и форматы подписок унаследованы от [Hiddify](https://github.com/hiddify/hiddify-app); ссылки на сборки не для Windows ведут на оригинальные релизы Hiddify, а не на сборки SALMONIFY.
 
 <div align=center>
 <img width=90% alt="Hiddify app" src="docs/demo-en.webp">
@@ -37,8 +38,9 @@
 - 💻 **[HiddifyCli](https://hiddify.com/app/HiddifyCli-guide/)** для серверов и компьютеров без графического интерфейса.
 - ⭐ **Открытый исходный код, безопасность и развитие силами сообщества;** приложение доступно в официальных магазинах.
 
-## 🛍️ Установка из магазинов приложений
+## 🛍️ Магазины приложений оригинального Hiddify
 
+<!-- Ссылки ниже ведут на оригинальные приложения Hiddify, а не на публикации SALMONIFY. -->
 <a href="https://apps.apple.com/us/app/hiddify-proxy-vpn/id6596777532?platform=iphone"><img height=50px src="https://github.com/user-attachments/assets/a7c62126-07ce-4f18-8197-bbb672f6d8be" alt="App Store"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://play.google.com/store/apps/details?id=app.hiddify.com"><img height=50px src="docs/google-play-badge.png" alt="Google Play"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://apps.microsoft.com/detail/9ndgwm32bnxk" target="_blank"><img height=50px src="https://github.com/hiddify/hiddify-next/assets/125398461/620750bb-4459-41b5-9f86-ba82119345b8" alt="Microsoft Store"></a>
 
 ## 📥 Прямая загрузка
