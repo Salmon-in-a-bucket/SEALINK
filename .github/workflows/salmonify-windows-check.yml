@@ -1,0 +1,69 @@
+name: SALMONIFY Windows check
+
+on:
+  push:
+    branches:
+      - feature/salmonify-windows-theme
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  codegen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-flutter
+        with:
+          platform: common
+          install-deps: false
+      - name: Pack generated Dart files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files --others -- lib test > "$RUNNER_TEMP/generated-files.txt"
+          test -s "$RUNNER_TEMP/generated-files.txt"
+          tar -czf generated-code.tar.gz -T "$RUNNER_TEMP/generated-files.txt"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: generated-code
+          path: generated-code.tar.gz
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+  analyze-and-test:
+    needs: codegen
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CHANNEL: dev
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-flutter
+        with:
+          platform: linux-amd64
+          install-deps: false
+          generated-code: true
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Test
+        run: flutter test
+
+  windows-build:
+    needs: codegen
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      CHANNEL: dev
+      IS_GITHUB_ACTIONS: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-flutter
+        with:
+          platform: windows
+          generated-code: true
+      - name: Build Windows release tree
+        run: make windows-validate
