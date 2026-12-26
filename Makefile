@@ -349,11 +349,11 @@ windows-zip-release:
 	rm "$$ZIP_FILE"; \
 	cp "$$LAUNCHER" SALMONIFY/SALMONIFY.exe; \
 	if command -v 7z > /dev/null 2>&1; then \
-	  7z a -tzip -bso0 -bsp0 "$FILE_NAME.zip" SALMONIFY; \
+	  7z a -tzip -bso0 -bsp0 "$$FILE_NAME.zip" SALMONIFY; \
 	else \
 	  pwsh -NoProfile -Command "Compress-Archive -Path SALMONIFY -DestinationPath '$$FILE_NAME.zip' -Force"; \
 	fi; \
-	mv "$FILE_NAME.zip" SALMONIFY-Windows-Portable-x64.zip; \
+	mv "$$FILE_NAME.zip" SALMONIFY-Windows-Portable-x64.zip; \
 	rm -rf SALMONIFY; \
 	$(GREEN)Successful$(DONE)
 

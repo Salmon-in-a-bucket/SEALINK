@@ -361,8 +361,8 @@ logical pixels; saved window sizes are not overwritten.
 
 ### Portable Windows preview
 
-The CI workflow also builds an unsigned portable ZIP. It opens from
-`SALMONIFY\\SALMONIFY.exe`, keeps the Flutter release tree under `SALMONIFY\\app`, and stores
-portable data in `SALMONIFY\\data`. The app executable inside `app` retains the upstream
-`Hiddify.exe` build name for now; the user-facing launcher and folder use SALMONIFY. The artifact
-is a development preview and is not Authenticode-signed.
+The CI workflow also builds an unsigned portable ZIP. It opens from the SALMONIFY folder's
+`SALMONIFY.exe` launcher, keeps the Flutter release tree under `app/`, and stores portable
+data under `data/`. The app executable inside `app/` retains the upstream `Hiddify.exe`
+build name for now; the user-facing launcher and folder use SALMONIFY. The artifact is a
+development preview and is not Authenticode-signed.
