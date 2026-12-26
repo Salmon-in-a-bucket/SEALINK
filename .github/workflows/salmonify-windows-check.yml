@@ -81,3 +81,24 @@ jobs:
           retention-days: 7
           compression-level: 0
           if-no-files-found: error
+      - name: Build the SALMONIFY installer preview
+        shell: pwsh
+        run: |
+          make windows-exe-release
+          $setups = @(Get-ChildItem -Path dist -Recurse -File -Filter '*.exe' | Where-Object { $_.Name -match 'setup|install' })
+          if ($setups.Count -ne 1) {
+            Get-ChildItem -Path dist -Recurse -File | Select-Object FullName
+            throw "Expected exactly one installer EXE, found $($setups.Count)"
+          }
+          $target = Join-Path $setups[0].DirectoryName 'SALMONIFY-Setup-x64.exe'
+          if ($setups[0].FullName -ne $target) {
+            Move-Item -LiteralPath $setups[0].FullName -Destination $target -Force
+          }
+      - name: Upload the unsigned installer preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: SALMONIFY-Setup-x64-unsigned-preview
+          path: dist/**/SALMONIFY-Setup-x64.exe
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
