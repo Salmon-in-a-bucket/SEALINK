@@ -94,7 +94,7 @@ BEGIN
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "salmonify" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2023 Hiddify.com. SALMONIFY fork maintained by Salmon-in-a-bucket." "\0"
-            VALUE "OriginalFilename", "Hiddify.exe" "\0"
+            VALUE "OriginalFilename", "SALMONIFY.exe" "\0"
             VALUE "ProductName", "SALMONIFY" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
