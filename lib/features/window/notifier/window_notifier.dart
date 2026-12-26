@@ -12,7 +12,8 @@ import 'package:window_manager/window_manager.dart';
 part 'window_notifier.g.dart';
 
 const minimumWindowSize = Size(368, 568);
-const defaultWindowSize = Size(868, 668);
+// A first-run Windows window needs room for the desktop navigation rail and two-column dashboard.
+final Size defaultWindowSize = PlatformUtils.isWindows ? const Size(1280, 800) : const Size(868, 668);
 
 @Riverpod(keepAlive: true)
 class WindowNotifier extends _$WindowNotifier with AppLogger {

@@ -164,6 +164,7 @@ class HomePage extends HookConsumerWidget {
                                   child: _WindowsHomeDashboard(
                                     profileCard: profileCard,
                                     profileHeading: t.pages.profiles.title,
+                                    connectionHeading: t.pages.connections.title,
                                     addProfileLabel: t.pages.profiles.add,
                                     emptyProfileMessage: t.dialogs.noActiveProfile.msg,
                                     onAddProfile: () =>
@@ -267,21 +268,18 @@ class HomeTitle extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsProvider).requireValue;
+    if (PlatformUtils.isWindows) return const AppVersionLabel();
+
     return Row(
       children: [
-        // Both sides: bootstrap precaches the SVG (#2800), but when that fails or times out it is
-        // decoded after the first frame, and until then flutter_svg lays out an empty box of the
-        // given size. With the height alone that box had no width, so the title moved right when
-        // the logo arrived (#2789).
-        if (PlatformUtils.isWindows)
-          _SalmonifyMark()
-        else
-          Assets.images.logo.svg(width: 24, height: 24),
+        // Bootstrap precaches the SVG (#2800), but when that fails or times out it is decoded
+        // after the first frame. Keep its explicit dimensions so the title never shifts.
+        Assets.images.logo.svg(width: 24, height: 24),
         const Gap(8),
         Text.rich(
           TextSpan(
             children: [
-              TextSpan(text: PlatformUtils.isWindows ? 'SALMONIFY' : t.common.appTitle),
+              TextSpan(text: t.common.appTitle),
               const TextSpan(text: " "),
               const WidgetSpan(child: AppVersionLabel(), alignment: PlaceholderAlignment.middle),
             ],
@@ -320,35 +318,6 @@ class AppVersionLabel extends HookConsumerWidget {
 }
 
 
-/// A compact mark for the Windows desktop identity.
-class _SalmonifyMark extends StatelessWidget {
-  const _SalmonifyMark();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(7),
-      ),
-      child: SizedBox(
-        width: 24,
-        height: 24,
-        child: Center(
-          child: Text(
-            'S',
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: theme.colorScheme.onPrimaryContainer,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 
 /// A wider Windows dashboard. It reuses the same profile and connection widgets as the
 /// compact layout, so connection state, profile actions and proxy health keep their existing logic.
@@ -356,6 +325,7 @@ class _WindowsHomeDashboard extends StatelessWidget {
   const _WindowsHomeDashboard({
     required this.profileCard,
     required this.profileHeading,
+    required this.connectionHeading,
     required this.addProfileLabel,
     required this.emptyProfileMessage,
     required this.onAddProfile,
@@ -363,6 +333,7 @@ class _WindowsHomeDashboard extends StatelessWidget {
 
   final Widget? profileCard;
   final String profileHeading;
+  final String connectionHeading;
   final String addProfileLabel;
   final String emptyProfileMessage;
   final VoidCallback onAddProfile;
@@ -423,13 +394,25 @@ class _WindowsHomeDashboard extends StatelessWidget {
             flex: 6,
             child: _SalmonifyGlassPanel(
               padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 28),
-              child: const Column(
+              child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ConnectionButton(),
-                  Gap(4),
-                  ActiveProxyDelayIndicator(),
-                  ActiveProxyFooter(),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.hub_rounded, size: 18, color: colors.primary),
+                      const Gap(8),
+                      Text(
+                        connectionHeading,
+                        style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                    ],
+                  ),
+                  const Gap(22),
+                  const ConnectionButton(),
+                  const Gap(4),
+                  const ActiveProxyDelayIndicator(),
+                  const ActiveProxyFooter(),
                 ],
               ),
             ),
