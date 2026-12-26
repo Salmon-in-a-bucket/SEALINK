@@ -91,7 +91,18 @@ class HomePage extends HookConsumerWidget {
                 // A sky behind the connect button, as at an eclipse: in dark mode a touch lighter round
                 // the button, fading to the theme's own dark; in light mode brightest there, a touch
                 // darker towards the edges. Both barely there, centred on where the button sits.
-                gradient: theme.brightness == Brightness.dark
+                gradient: PlatformUtils.isWindows
+                    ? RadialGradient(
+                        center: const Alignment(0, -.2),
+                        radius: 1.15,
+                        colors: [
+                          theme.colorScheme.primary.withValues(alpha: theme.brightness == Brightness.dark ? .13 : .09),
+                          theme.colorScheme.surface.withValues(alpha: 0),
+                          theme.colorScheme.surface,
+                        ],
+                        stops: const [0, .52, 1],
+                      )
+                    : theme.brightness == Brightness.dark
                     ? RadialGradient(
                         center: const Alignment(0, -.15),
                         radius: .85,
@@ -114,7 +125,7 @@ class HomePage extends HookConsumerWidget {
                         ],
                         stops: const [0, .45, 1],
                       ),
-                image: DecorationImage(
+                image: PlatformUtils.isWindows ? null : DecorationImage(
                   image: const AssetImage('assets/images/world_map.png'), // Replace with your image path
                   fit: BoxFit.cover,
                   opacity: 0.09,
