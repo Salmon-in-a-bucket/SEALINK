@@ -55,11 +55,7 @@ class AppTheme {
               scrolledUnderElevation: 0,
             )
           : null,
-      scaffoldBackgroundColor: PlatformUtils.isWindows
-          ? scheme.surface
-          : mode.trueBlack
-          ? Colors.black
-          : scheme.surface,
+      scaffoldBackgroundColor: PlatformUtils.isWindows || !mode.trueBlack ? scheme.surface : Colors.black,
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
       extensions: <ThemeExtension<dynamic>>{
