@@ -207,7 +207,7 @@ jobs:
           }
           foreach ($ext in $names.Keys) {
             $name = $names[$ext]
-            # Extension matching ignores case: dist may hold .Msix or .msix
+            # Only the Setup.exe and portable ZIP are collected for SALMONIFY.
             $files = Get-ChildItem -Path dist -Recurse -File | Where-Object { $_.Extension -ieq ".$ext" }
             if (-not $files) { Write-Warning "No *.$ext under dist for $name"; continue }
             foreach ($file in $files) {
