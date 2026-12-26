@@ -9,12 +9,11 @@
 <p align="center">Настольный форк Hiddify для Windows, основанный на открытом Flutter-клиенте и ядре sing-box.</p>
 <br>
 
-<div align="center">
-
-[![GP-Installs](https://img.shields.io/endpoint?color=green&logo=google-play&logoColor=green&url=https%3A%2F%2Fplay.cuzi.workers.dev%2Fplay%3Fi%3Dapp.hiddify.com%26l%3DGoogle%2520Play%26m%3D%24shortinstalls&style=flat-square)](https://play.google.com/store/apps/details?id=app.hiddify.com) [![Downloads](https://img.shields.io/github/downloads/hiddify/hiddify-app/total?style=flat-square&logo=github)](https://github.com/hiddify/hiddify-app/releases/) [![Last Version](https://img.shields.io/github/release/hiddify/hiddify-app/all.svg?style=flat-square)](https://github.com/hiddify/hiddify-app/releases/) [![Last Release Date](https://img.shields.io/github/release-date/hiddify/hiddify-app.svg?style=flat-square)](https://github.com/hiddify/hiddify-app/releases/) [![commits](https://img.shields.io/github/commit-activity/m/hiddify/hiddify-app?style=flat-square)](https://github.com/hiddify/hiddify-app/commits/)
-[![YouTube](https://img.shields.io/badge/YouTube-@hiddify-FF0000?style=flat-square&logo=youtube)](https://www.youtube.com/@hiddify) [![Telegram Channel](https://img.shields.io/endpoint?label=Channel&style=flat-square&url=https%3A%2F%2Ftg.sumanjay.workers.dev%2Fhiddify&color=blue)](https://telegram.dog/hiddify) [![Telegram Group](https://img.shields.io/endpoint?color=neon&label=Support%20Group&style=flat-square&url=https%3A%2F%2Ftg.sumanjay.workers.dev%2Fhiddify_board)](https://telegram.dog/hiddify_board/5)
-
-</div>
+<p align="center">
+  Основан на <a href="https://github.com/hiddify/hiddify-app">исходном проекте Hiddify</a>.
+  <br>
+  Разработка SALMONIFY и сборки для Windows публикуются в этом репозитории.
+</p>
 
 ## Что такое SALMONIFY?
 
