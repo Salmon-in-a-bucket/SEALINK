@@ -311,7 +311,7 @@ the submodule with `make build-ios-libs`.
 
 On Windows, `WindowNotifier.initWindowState` hides the native title bar and
 `SalmonifyWindowCaption` draws a compact Windows 11 caption with the SALMONIFY wordmark and
-native minimize, maximize/snap-layout and close controls. The caption is added by the
+native minimize, maximize/restore and close controls. The caption is added by the
 `MaterialApp.router` builder only on Windows; other platforms keep their native decorations.
 The desktop navigation rail also gets a forest-tinted surface, a mint selection indicator and
 higher-contrast labels on Windows, while the existing adaptive navigation and stats footer remain
