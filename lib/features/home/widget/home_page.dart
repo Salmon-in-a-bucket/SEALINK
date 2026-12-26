@@ -435,24 +435,30 @@ class _SalmonifyGlassPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(26),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: colors.surfaceContainerLow.withValues(alpha: .78),
-            borderRadius: BorderRadius.circular(26),
-            border: Border.all(color: colors.outlineVariant.withValues(alpha: .62)),
-            boxShadow: [
-              BoxShadow(
-                color: colors.shadow.withValues(alpha: .12),
-                blurRadius: 28,
-                offset: const Offset(0, 10),
-              ),
-            ],
+    final radius = BorderRadius.circular(26);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: [
+          BoxShadow(
+            color: colors.shadow.withValues(alpha: .12),
+            blurRadius: 28,
+            offset: const Offset(0, 10),
           ),
-          child: Padding(padding: padding, child: child),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: colors.surfaceContainerLow.withValues(alpha: .78),
+              borderRadius: radius,
+              border: Border.all(color: colors.outlineVariant.withValues(alpha: .62)),
+            ),
+            child: Padding(padding: padding, child: child),
+          ),
         ),
       ),
     );
