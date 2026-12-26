@@ -26,6 +26,17 @@ class AppTheme {
       colorScheme: scheme,
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
+      appBarTheme: PlatformUtils.isWindows
+          ? AppBarThemeData(
+              backgroundColor: scheme.surface,
+              foregroundColor: scheme.onSurface,
+              elevation: 0,
+              scrolledUnderElevation: 0,
+              surfaceTintColor: Colors.transparent,
+              titleSpacing: 20,
+              toolbarHeight: 52,
+            )
+          : null,
       extensions: <ThemeExtension<dynamic>>{
         PlatformUtils.isWindows ? ConnectionButtonTheme.salmonify : ConnectionButtonTheme.light,
       },
@@ -71,9 +82,49 @@ class AppTheme {
       scaffoldBackgroundColor: mode.trueBlack ? Colors.black : scheme.surface,
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
+      appBarTheme: PlatformUtils.isWindows
+          ? AppBarThemeData(
+              backgroundColor: scheme.surface,
+              foregroundColor: scheme.onSurface,
+              elevation: 0,
+              scrolledUnderElevation: 0,
+              surfaceTintColor: Colors.transparent,
+              titleSpacing: 20,
+              toolbarHeight: 52,
+            )
+          : null,
       extensions: <ThemeExtension<dynamic>>{
         PlatformUtils.isWindows ? ConnectionButtonTheme.salmonify : ConnectionButtonTheme.light,
       },
+      cardTheme: PlatformUtils.isWindows
+          ? CardThemeData(
+              color: scheme.surfaceContainerLow,
+              surfaceTintColor: Colors.transparent,
+              shadowColor: scheme.shadow.withValues(alpha: .12),
+              elevation: 1,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18),
+                side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .48)),
+              ),
+            )
+          : null,
+      dialogTheme: PlatformUtils.isWindows
+          ? DialogThemeData(
+              backgroundColor: scheme.surfaceContainerLow,
+              surfaceTintColor: Colors.transparent,
+              elevation: 12,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(22),
+                side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .55)),
+              ),
+            )
+          : null,
+      listTileTheme: PlatformUtils.isWindows
+          ? ListTileThemeData(
+              iconColor: scheme.onSurfaceVariant,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            )
+          : null,
     );
   }
 
