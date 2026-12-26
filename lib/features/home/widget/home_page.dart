@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:dartx/dartx.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +12,7 @@ import 'package:hiddify/features/home/widget/connection_button.dart';
 import 'package:hiddify/features/home/widget/forwarding_card.dart';
 import 'package:hiddify/features/home/widget/local_proxy_hint.dart';
 import 'package:hiddify/features/home/widget/switch_profile_hint.dart';
+import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/profile/widget/profile_tile.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_card.dart';
@@ -135,8 +138,8 @@ class HomePage extends HookConsumerWidget {
               children: [
                 Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: 600, // Set the maximum width here
+                    constraints: BoxConstraints(
+                      maxWidth: PlatformUtils.isWindows ? 1180 : 600,
                     ),
                     // The page does not move under the finger: no bounce (iOS) or stretch (Android) when it
                     // fits the screen. It still scrolls, without them, when it does not (a small screen or a
@@ -146,47 +149,63 @@ class HomePage extends HookConsumerWidget {
                       child: CustomScrollView(
                         physics: const ClampingScrollPhysics(),
                         slivers: [
-                          // switch (activeProfile) {
-                          // AsyncData(value: final profile?) =>
-                          MultiSliver(
-                            children: [
-                              // const Gap(100),
-                              switch (activeProfile) {
-                                AsyncData(value: final profile?) => ProfileTile(
-                                  profile: profile,
-                                  isMain: true,
-                                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                                ),
-                                _ => const Text(""),
-                              },
-                              const SliverToBoxAdapter(child: SwitchProfileHint()),
-                              const SliverToBoxAdapter(child: ForwardingCard()),
-                              const SliverFillRemaining(
-                                hasScrollBody: false,
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Expanded(
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        mainAxisAlignment: MainAxisAlignment.center,
-                                        children: [ConnectionButton(), ActiveProxyDelayIndicator()],
-                                      ),
+                          SliverLayoutBuilder(
+                            builder: (context, constraints) {
+                              final desktop = PlatformUtils.isWindows && constraints.crossAxisExtent >= 900;
+                              if (desktop) {
+                                final profileCard = switch (activeProfile) {
+                                  AsyncData(value: final profile?) => ProfileTile(
+                                      profile: profile,
+                                      isMain: true,
+                                      margin: EdgeInsets.zero,
                                     ),
-                                    ActiveProxyFooter(),
-                                    Gap(32),
-                                  ],
-                                ),
-                              ),
-                            ],
+                                  _ => null,
+                                };
+                                return SliverToBoxAdapter(
+                                  child: _WindowsHomeDashboard(
+                                    profileCard: profileCard,
+                                    profileHeading: t.pages.profiles.title,
+                                    addProfileLabel: t.pages.profiles.add,
+                                    emptyProfileMessage: t.dialogs.noActiveProfile.msg,
+                                    onAddProfile: () =>
+                                        ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile(),
+                                  ),
+                                );
+                              }
+
+                              return MultiSliver(
+                                children: [
+                                  switch (activeProfile) {
+                                    AsyncData(value: final profile?) => ProfileTile(
+                                      profile: profile,
+                                      isMain: true,
+                                      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                                    ),
+                                    _ => const Text(""),
+                                  },
+                                  const SliverToBoxAdapter(child: SwitchProfileHint()),
+                                  const SliverToBoxAdapter(child: ForwardingCard()),
+                                  const SliverFillRemaining(
+                                    hasScrollBody: false,
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [ConnectionButton(), ActiveProxyDelayIndicator()],
+                                          ),
+                                        ),
+                                        ActiveProxyFooter(),
+                                        Gap(32),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              );
+                            },
                           ),
-                          // AsyncData() => switch (hasAnyProfile) {
-                          //     AsyncData(value: true) => const EmptyActiveProfileHomeBody(),
-                          //     _ => const EmptyProfilesHomeBody(),
-                          //   },
-                          // AsyncError(:final error) => SliverErrorBodyPlaceholder(t.presentShortError(error)),
-                          // _ => const SliverToBoxAdapter(),
-                          // },
                         ],
                       ),
                     ),
@@ -325,6 +344,131 @@ class _SalmonifyMark extends StatelessWidget {
               fontWeight: FontWeight.w800,
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+
+/// A wider Windows dashboard. It reuses the same profile and connection widgets as the
+/// compact layout, so connection state, profile actions and proxy health keep their existing logic.
+class _WindowsHomeDashboard extends StatelessWidget {
+  const _WindowsHomeDashboard({
+    required this.profileCard,
+    required this.profileHeading,
+    required this.addProfileLabel,
+    required this.emptyProfileMessage,
+    required this.onAddProfile,
+  });
+
+  final Widget? profileCard;
+  final String profileHeading;
+  final String addProfileLabel;
+  final String emptyProfileMessage;
+  final VoidCallback onAddProfile;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(28, 28, 28, 88),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 5,
+            child: _SalmonifyGlassPanel(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(profileHeading, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                  const Gap(18),
+                  if (profileCard case final card?)
+                    card
+                  else
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(18),
+                      decoration: BoxDecoration(
+                        color: colors.surfaceContainerHigh.withValues(alpha: .72),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: colors.outlineVariant.withValues(alpha: .55)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(emptyProfileMessage, style: theme.textTheme.bodyMedium),
+                          const Gap(12),
+                          FilledButton.icon(
+                            onPressed: onAddProfile,
+                            icon: const Icon(Icons.add_rounded),
+                            label: Text(addProfileLabel),
+                          ),
+                        ],
+                      ),
+                    ),
+                  const Gap(10),
+                  const SwitchProfileHint(),
+                  const Gap(12),
+                  const ForwardingCard(),
+                ],
+              ),
+            ),
+          ),
+          const Gap(22),
+          Expanded(
+            flex: 6,
+            child: _SalmonifyGlassPanel(
+              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 28),
+              child: const Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ConnectionButton(),
+                  Gap(4),
+                  ActiveProxyDelayIndicator(),
+                  ActiveProxyFooter(),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Translucent acrylic-like panel. The tint remains legible even when the map sits behind it.
+class _SalmonifyGlassPanel extends StatelessWidget {
+  const _SalmonifyGlassPanel({required this.child, this.padding = const EdgeInsets.all(22)});
+
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(26),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: colors.surfaceContainerLow.withValues(alpha: .78),
+            borderRadius: BorderRadius.circular(26),
+            border: Border.all(color: colors.outlineVariant.withValues(alpha: .62)),
+            boxShadow: [
+              BoxShadow(
+                color: colors.shadow.withValues(alpha: .12),
+                blurRadius: 28,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          child: Padding(padding: padding, child: child),
         ),
       ),
     );
