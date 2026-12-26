@@ -44,7 +44,7 @@ SALMONIFY is a Windows-first fork of the free, open-source Hiddify client. This 
 
 ## 📥 Direct download
 
-Windows builds of this fork are published on the [SALMONIFY releases page](https://github.com/Salmon-in-a-bucket/SEALINK/releases). Other platform downloads below remain upstream Hiddify builds:
+Windows setup and portable builds will appear on the [SALMONIFY releases page](https://github.com/Salmon-in-a-bucket/SEALINK/releases) after the first successful Windows build. Other platform downloads below remain upstream Hiddify builds.
 
 <div align=left>
 <table>
