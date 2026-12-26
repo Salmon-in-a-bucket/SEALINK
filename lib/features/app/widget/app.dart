@@ -201,7 +201,7 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
                 themeMode: themeMode.flutterThemeMode,
                 theme: theme.lightTheme(systemColors?.light),
                 darkTheme: theme.darkTheme(systemColors?.dark),
-                title: Constants.appName,
+                title: PlatformUtils.isWindows ? 'SALMONIFY' : Constants.appName,
                 builder: (context, child) {
                   final theme = Theme.of(context);
                   // flutter_markdown_plus and window_manager still read the theme of
