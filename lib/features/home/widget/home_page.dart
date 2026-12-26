@@ -80,8 +80,8 @@ class HomePage extends HookConsumerWidget {
           const Gap(8),
         ],
       ),
-      // The sky and the map are drawn once into their own layer: a ripple or a label changing on
-      // the page no longer redraws the whole map image under it.
+      // The ambient background is painted once into its own layer, so changing a label or
+      // animating the connection control does not redraw the background.
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -96,46 +96,50 @@ class HomePage extends HookConsumerWidget {
                         center: const Alignment(0, -.2),
                         radius: 1.15,
                         colors: [
-                          theme.colorScheme.primary.withValues(alpha: theme.brightness == Brightness.dark ? .13 : .09),
+                          theme.colorScheme.primary.withValues(
+                            alpha: theme.brightness == Brightness.dark ? .13 : .09,
+                          ),
                           theme.colorScheme.surface.withValues(alpha: 0),
                           theme.colorScheme.surface,
                         ],
                         stops: const [0, .52, 1],
                       )
                     : theme.brightness == Brightness.dark
-                    ? RadialGradient(
-                        center: const Alignment(0, -.15),
-                        radius: .85,
-                        colors: [
-                          Colors.white.withValues(alpha: .045),
-                          Colors.white.withValues(alpha: .015),
-                          Colors.white.withValues(alpha: 0),
-                        ],
-                        stops: const [0, .45, 1],
-                      )
-                    // one smooth fall from the centre: the dark band that followed the light one drew a
-                    // visible ring round the button, sharpest where the renderer does not dither
-                    : RadialGradient(
-                        center: const Alignment(0, -.15),
-                        radius: 1.1,
-                        colors: [
-                          Colors.white.withValues(alpha: .4),
-                          Colors.white.withValues(alpha: .12),
-                          Colors.white.withValues(alpha: 0),
-                        ],
-                        stops: const [0, .45, 1],
+                        ? RadialGradient(
+                            center: const Alignment(0, -.15),
+                            radius: .85,
+                            colors: [
+                              Colors.white.withValues(alpha: .045),
+                              Colors.white.withValues(alpha: .015),
+                              Colors.white.withValues(alpha: 0),
+                            ],
+                            stops: const [0, .45, 1],
+                          )
+                        // One smooth fall from the centre: the dark band that followed the light one drew a
+                        // visible ring round the button, sharpest where the renderer does not dither.
+                        : RadialGradient(
+                            center: const Alignment(0, -.15),
+                            radius: 1.1,
+                            colors: [
+                              Colors.white.withValues(alpha: .4),
+                              Colors.white.withValues(alpha: .12),
+                              Colors.white.withValues(alpha: 0),
+                            ],
+                            stops: const [0, .45, 1],
+                          ),
+                image: PlatformUtils.isWindows
+                    ? null
+                    : DecorationImage(
+                        image: const AssetImage('assets/images/world_map.png'),
+                        fit: BoxFit.cover,
+                        opacity: 0.09,
+                        colorFilter: theme.brightness == Brightness.dark
+                            ? ColorFilter.mode(Colors.white.withValues(alpha: .15), BlendMode.srcIn)
+                            : ColorFilter.mode(
+                                Colors.grey.withValues(alpha: 1),
+                                BlendMode.srcATop,
+                              ),
                       ),
-                image: PlatformUtils.isWindows ? null : DecorationImage(
-                  image: const AssetImage('assets/images/world_map.png'), // Replace with your image path
-                  fit: BoxFit.cover,
-                  opacity: 0.09,
-                  colorFilter: theme.brightness == Brightness.dark
-                      ? ColorFilter.mode(Colors.white.withValues(alpha: .15), BlendMode.srcIn) //
-                      : ColorFilter.mode(
-                          Colors.grey.withValues(alpha: 1),
-                          BlendMode.srcATop,
-                        ), // Apply white tint in dark mode
-                ),
               ),
             ),
           ),
