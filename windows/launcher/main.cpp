@@ -1,9 +1,9 @@
 // The portable zip's SALMONIFY.exe: starts the app's Hiddify.exe and passes its arguments on.
 //
 // The portable zip unpacks to
-//   Hiddify\Hiddify.exe   this launcher
-//   Hiddify\app\          the whole release; a new release replaces this folder
-//   Hiddify\data\         the settings and profiles, made on the first run (see portableDataPath
+//   SALMONIFY\SALMONIFY.exe   this launcher
+//   SALMONIFY\app\          the whole release; a new release replaces this folder
+//   SALMONIFY\data\         the settings and profiles, made on first run
 //                         in lib/core/directories/directories_provider.dart)
 // A shortcut (.lnk) can not do this: it holds an absolute path, which breaks once the folder is
 // unpacked elsewhere or moved.
