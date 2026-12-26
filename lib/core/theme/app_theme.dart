@@ -1,9 +1,9 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:hiddify/core/theme/app_theme_mode.dart';
-import 'package:hiddify/core/theme/theme_extensions.dart';
 import 'package:hiddify/core/theme/salmonify_color_schemes.dart';
-import 'package:hiddify/utils/platform_utils.dart';
+import 'package:hiddify/core/theme/theme_extensions.dart';
 import 'package:hiddify/gen/fonts.gen.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppTheme {

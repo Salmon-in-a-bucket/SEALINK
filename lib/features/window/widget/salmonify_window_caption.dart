@@ -15,7 +15,7 @@ class SalmonifyWindowCaption extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
-          height: 32,
+          height: kWindowCaptionHeight,
           child: WindowCaption(
             brightness: theme.brightness,
             backgroundColor: theme.colorScheme.surfaceContainerLow,

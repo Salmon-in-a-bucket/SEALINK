@@ -7,9 +7,9 @@ import 'package:hiddify/core/router/adaptive_layout/shell_route_action.dart';
 import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/core/router/go_router/routing_config_notifier.dart';
 import 'package:hiddify/features/stats/widget/side_bar_stats_overview.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:hiddify/utils/platform_utils.dart';
 
 class MyAdaptiveLayout extends HookConsumerWidget {
   const MyAdaptiveLayout({
@@ -135,8 +135,8 @@ class MyAdaptiveLayout extends HookConsumerWidget {
                                     color: scheme.onSurfaceVariant,
                                   )
                                 : null,
-                            minWidth: PlatformUtils.isWindows ? 72 : 72,
-                            minExtendedWidth: PlatformUtils.isWindows ? 224 : 256,
+                            minWidth: PlatformUtils.isWindows ? 72 : null,
+                            minExtendedWidth: PlatformUtils.isWindows ? 224 : null,
                             extended: Breakpoint(context).isDesktop(),
                             destinations: _navRailDests(_actions(t, showProfilesAction, isMobileBreakpoint)),
                             selectedIndex: navigationShell.currentIndex,
