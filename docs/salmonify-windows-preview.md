@@ -146,6 +146,8 @@ This is an unsigned preview. CI compilation does not replace Windows VM testing 
 
 ## SALMONIFY visual identity
 
-The Windows interface uses the SALMONIFY visual system: the supplied bio background is placed behind the application, blurred and darkened with a forest-green overlay; panels use translucent graphite-green surfaces, rounded corners and soft mint accents. The desktop navigation rail and settings tiles use the same glass treatment. The Windows application and tray ICO assets use the SALMONIFY fish mark.
+The SALMONIFY Windows adaptation retains the original Hiddify logo artwork and adapts the product naming to SALMONIFY. The logo mark itself is not replaced with a newly invented fish symbol. The application title and About-page wordmark identify the fork as SALMONIFY.
 
-The About page links to the SALMONIFY repository and the project's Telegram channel. It also credits Hiddify Next as the upstream project; inherited legal and licensing references remain attributed to their original owners. The interface is a SALMONIFY adaptation, not a claim that the upstream developers created or endorse this fork.
+The Windows interface uses the supplied bio background, blurred and darkened with a forest-green overlay; panels use translucent graphite-green surfaces, rounded corners and soft mint accents. The desktop navigation rail and settings tiles use the same glass treatment.
+
+The About page links to the SALMONIFY GitHub repository, not an upstream Telegram channel. Hiddify Next remains credited as the upstream project; inherited legal and licensing references remain attributed to their original owners.

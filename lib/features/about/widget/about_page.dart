@@ -153,13 +153,11 @@ class AboutPage extends HookConsumerWidget {
                 },
               ),
               ListTile(
-                title: Text(t.pages.about.telegramChannel),
+                title: const Text('GitHub проекта'),
+                subtitle: const Text('Исходный код и обновления SALMONIFY'),
                 trailing: const Icon(Icons.open_in_new_rounded),
                 onTap: () async {
-                  await UriUtils.tryLaunchAppOrWeb(
-                    Uri.parse(Constants.telegramChannelAppUrl),
-                    Uri.parse(Constants.telegramChannelUrl),
-                  );
+                  await UriUtils.tryLaunch(Uri.parse(Constants.githubUrl));
                 },
               ),
               ListTile(
