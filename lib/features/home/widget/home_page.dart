@@ -15,6 +15,7 @@ import 'package:hiddify/features/profile/widget/profile_tile.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_card.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_delay_indicator.dart';
 import 'package:hiddify/gen/assets.gen.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sliver_tools/sliver_tools.dart';
@@ -254,12 +255,15 @@ class HomeTitle extends ConsumerWidget {
         // decoded after the first frame, and until then flutter_svg lays out an empty box of the
         // given size. With the height alone that box had no width, so the title moved right when
         // the logo arrived (#2789).
-        Assets.images.logo.svg(width: 24, height: 24),
+        if (PlatformUtils.isWindows)
+          _SalmonifyMark()
+        else
+          Assets.images.logo.svg(width: 24, height: 24),
         const Gap(8),
         Text.rich(
           TextSpan(
             children: [
-              TextSpan(text: t.common.appTitle),
+              TextSpan(text: PlatformUtils.isWindows ? 'SALMONIFY' : t.common.appTitle),
               const TextSpan(text: " "),
               const WidgetSpan(child: AppVersionLabel(), alignment: PlaceholderAlignment.middle),
             ],
@@ -291,6 +295,36 @@ class AppVersionLabel extends HookConsumerWidget {
           version,
           textDirection: TextDirection.ltr,
           style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSecondaryContainer),
+        ),
+      ),
+    );
+  }
+}
+
+
+/// A compact mark for the Windows desktop identity.
+class _SalmonifyMark extends StatelessWidget {
+  const _SalmonifyMark();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: theme.colorScheme.primaryContainer,
+        borderRadius: BorderRadius.circular(7),
+      ),
+      child: SizedBox(
+        width: 24,
+        height: 24,
+        child: Center(
+          child: Text(
+            'S',
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: theme.colorScheme.onPrimaryContainer,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
         ),
       ),
     );

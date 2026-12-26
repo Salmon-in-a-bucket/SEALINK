@@ -136,7 +136,7 @@ class MyAdaptiveLayout extends HookConsumerWidget {
                                   )
                                 : null,
                             minWidth: PlatformUtils.isWindows ? 72 : null,
-                            minExtendedWidth: PlatformUtils.isWindows ? 224 : null,
+                            minExtendedWidth: PlatformUtils.isWindows ? 256 : null,
                             extended: Breakpoint(context).isDesktop(),
                             destinations: _navRailDests(_actions(t, showProfilesAction, isMobileBreakpoint)),
                             selectedIndex: navigationShell.currentIndex,
