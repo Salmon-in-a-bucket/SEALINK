@@ -1,4 +1,4 @@
-// The portable zip's SALMONIFY.exe: starts the app's Hiddify.exe and passes its arguments on.
+// The portable zip's SALMONIFY.exe: starts the app's SALMONIFY.exe and passes its arguments on.
 //
 // The portable zip unpacks to
 //   SALMONIFY\SALMONIFY.exe   this launcher
@@ -48,7 +48,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ wchar_t*, _In_ in
   const std::wstring self = ModulePath();
   const std::wstring root = self.substr(0, self.find_last_of(L'\\'));
   const std::wstring app_dir = root + L"\\app";
-  const std::wstring app = app_dir + L"\\Hiddify.exe";
+  const std::wstring app = app_dir + L"\\SALMONIFY.exe";
 
   // ShellExecuteEx rather than CreateProcess, so a UAC prompt is shown if the app ever asks for one.
   SHELLEXECUTEINFOW info = {};
