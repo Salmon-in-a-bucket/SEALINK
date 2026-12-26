@@ -240,30 +240,27 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
                                 child: WindowCaption(
                                   brightness: theme.brightness,
                                   backgroundColor: theme.colorScheme.surfaceContainerLow,
-                                  title: Padding(
-                                    padding: const EdgeInsetsDirectional.only(start: 14),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Container(
-                                          width: 8,
-                                          height: 8,
-                                          decoration: const BoxDecoration(
-                                            color: Color(0xFFA8E6C2),
-                                            shape: BoxShape.circle,
-                                          ),
+                                  title: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Container(
+                                        width: 8,
+                                        height: 8,
+                                        decoration: const BoxDecoration(
+                                          color: Color(0xFFA8E6C2),
+                                          shape: BoxShape.circle,
                                         ),
-                                        const SizedBox(width: 10),
-                                        Text(
-                                          "SALMONIFY",
-                                          style: theme.textTheme.labelLarge?.copyWith(
-                                            color: theme.colorScheme.onSurface,
-                                            fontWeight: FontWeight.w800,
-                                            letterSpacing: 1.1,
-                                          ),
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Text(
+                                        "SALMONIFY",
+                                        style: theme.textTheme.labelLarge?.copyWith(
+                                          color: theme.colorScheme.onSurface,
+                                          fontWeight: FontWeight.w800,
+                                          letterSpacing: 1.1,
                                         ),
-                                      ],
-                                    ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),
