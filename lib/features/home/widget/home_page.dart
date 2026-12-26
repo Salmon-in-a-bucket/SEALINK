@@ -12,7 +12,6 @@ import 'package:hiddify/features/home/widget/connection_button.dart';
 import 'package:hiddify/features/home/widget/forwarding_card.dart';
 import 'package:hiddify/features/home/widget/local_proxy_hint.dart';
 import 'package:hiddify/features/home/widget/switch_profile_hint.dart';
-import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/profile/widget/profile_tile.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_card.dart';
@@ -414,7 +413,7 @@ class _WindowsHomeDashboard extends StatelessWidget {
                   const Gap(10),
                   const SwitchProfileHint(),
                   const Gap(12),
-                  const ForwardingCard(),
+                  const ForwardingCard(margin: EdgeInsets.zero),
                 ],
               ),
             ),

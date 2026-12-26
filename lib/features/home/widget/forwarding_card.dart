@@ -13,7 +13,9 @@ import 'package:material_ui/material_ui.dart';
 /// adapter: it then sends the core's own connections back into the VPN (#3015). Turning forwarding
 /// off can end the user's hotspot, so it happens only with this button.
 class ForwardingCard extends HookConsumerWidget with PresLogger {
-  const ForwardingCard({super.key});
+  const ForwardingCard({super.key, this.margin = const EdgeInsets.symmetric(horizontal: 16, vertical: 8)});
+
+  final EdgeInsetsGeometry margin;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -44,7 +46,7 @@ class ForwardingCard extends HookConsumerWidget with PresLogger {
     }
 
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      margin: margin,
       color: colors.errorContainer,
       child: Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 8, 4),
