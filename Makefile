@@ -55,6 +55,11 @@ else
 	CORE_URL=https://github.com/hiddify/hiddify-core/releases/download/draft
 endif
 
+# The Windows preview uses a versioned core asset and verifies its published SHA-256.
+# Keep this digest in sync with the GitHub release asset for core.version.
+WINDOWS_CORE_URL=https://github.com/hiddify/hiddify-core/releases/download/v$(core.version)
+WINDOWS_CORE_SHA256=ac8a029bc76f9b753e758e910ea4e7e485b98aa1cd6b63e253b359449d32636f
+
 ifeq ($(CHANNEL),prod)
 	TARGET=lib/main_prod.dart
 else
@@ -521,7 +526,10 @@ android-aab-libs: android-libs
 
 windows-libs:
 	$(MKDIR) $(DESKTOP_OUT) || echo Folder already exists. Skipping...
-	curl -fL --retry 5 --retry-delay 5 --retry-all-errors $(CORE_URL)/$(CORE_NAME)-windows-amd64.tar.gz | tar xz -C $(DESKTOP_OUT)/
+	curl -fL --retry 5 --retry-delay 5 --retry-all-errors -o $(DESKTOP_OUT)/windows-core.tar.gz $(WINDOWS_CORE_URL)/$(CORE_NAME)-windows-amd64.tar.gz
+	echo "$(WINDOWS_CORE_SHA256)  $(DESKTOP_OUT)/windows-core.tar.gz" | sha256sum -c -
+	tar xz -f $(DESKTOP_OUT)/windows-core.tar.gz -C $(DESKTOP_OUT)/
+	rm -f $(DESKTOP_OUT)/windows-core.tar.gz
 	ls $(DESKTOP_OUT) || dir $(DESKTOP_OUT)/
 	
 
