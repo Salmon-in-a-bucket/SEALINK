@@ -82,6 +82,8 @@ The general installer pipeline is not yet a SALMONIFY release pipeline:
 - `windows/packaging/msix/make_config.yaml` still carries the Hiddify Store display name, publisher display name, package identity, execution alias and protocol activation identity. These values are coupled to the Microsoft Partner Center product identity and signing publisher; changing them blindly can make an MSIX un-installable or un-publishable.
 - `.github/workflows/build-windows.yml` still collects artifacts under Hiddify filenames. The preview workflow is separate and does not exercise this installer/signing path.
 
+The EXE installer config also reuses the upstream `app_id` and the upstream Hiddify install directory. Treat this as a separate-installation blocker: until a SALMONIFY-specific installer identity is assigned and tested, an EXE setup could be mistaken for an upgrade or removal of an existing Hiddify installation. Do not run that installer against a machine with Hiddify installed as a test shortcut.
+
 Before enabling installer releases, decide whether SALMONIFY will have its own Microsoft Store product identity and trusted signing publisher. Then update the installer metadata, package identity, file associations, execution alias, output names, release URLs and signing workflow as one reviewed change. Until that is done, use only the clearly labelled unsigned portable preview for controlled testing.
 
 ## Release gate
