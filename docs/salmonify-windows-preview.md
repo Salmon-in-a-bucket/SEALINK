@@ -133,3 +133,12 @@ A source review of `windows/packaging/exe/inno_setup.sas` found additional Hiddi
 The service lifecycle must be traced through the actual bundled core before deciding whether SALMONIFY needs its own service identity or whether a shared service is intentionally supported. Until that dependency is mapped, do not rename service identifiers speculatively and do not ship an installer that stops or deletes upstream Hiddify services. A safe installer requires explicit ownership checks for every service, registry key, file association and data directory it changes.
 
 This review is static source inspection only. No installer was built or executed, and no Windows install/upgrade/uninstall test has been performed.
+
+
+## SALMONIFY installer preview pipeline
+
+The Windows check workflow now also attempts to compile an unsigned Inno Setup installer and publish it as the `SALMONIFY-Setup-x64-unsigned-preview` artifact. The setup uses a unique SALMONIFY AppId, publisher label, install directory and file-association ProgID.
+
+The bundled upstream core still has a shared Hiddify Windows service identity. To avoid replacing an existing Hiddify installation, first-time setup is blocked when that service is owned by a different application directory. An update is permitted only when the existing service ownership marker points to the same SALMONIFY install directory. The installer does not delete the upstream `%AppData%\\Hiddify` directory and does not remove the legacy Hiddify tunnel service during setup.
+
+This is an unsigned preview. CI compilation does not replace Windows VM testing of first install, same-directory upgrade, blocked second installation, uninstall, profile associations and service ownership. It is not yet a production installer.
