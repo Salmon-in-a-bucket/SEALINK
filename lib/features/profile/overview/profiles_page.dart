@@ -10,6 +10,7 @@ import 'package:hiddify/features/profile/overview/profiles_notifier.dart';
 import 'package:hiddify/features/profile/overview/profiles_update_dialog.dart';
 import 'package:hiddify/features/profile/widget/profile_tile.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProfilesPage extends HookConsumerWidget {
@@ -46,6 +47,12 @@ class ProfilesPage extends HookConsumerWidget {
       appBar: AppBar(
         title: Text(t.pages.profiles.title),
         actions: [
+          if (PlatformUtils.isWindows)
+            TextButton.icon(
+              onPressed: () async => await ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile(),
+              label: Text(t.pages.profiles.add),
+              icon: const Icon(Icons.add_rounded, size: 18),
+            ),
           IconButton(
             onPressed: () => startProfilesUpdate(ref),
             icon: const Icon(Icons.sync_rounded),
@@ -64,11 +71,13 @@ class ProfilesPage extends HookConsumerWidget {
           const Gap(8),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () async => await ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile(),
-        label: Text(t.pages.profiles.add),
-        icon: const Icon(Icons.add_rounded),
-      ),
+      floatingActionButton: PlatformUtils.isWindows
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () async => await ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile(),
+              label: Text(t.pages.profiles.add),
+              icon: const Icon(Icons.add_rounded),
+            ),
       body: asyncProfiles.when(
         data: (data) => ReorderableListView.builder(
           padding: const EdgeInsets.all(12).copyWith(bottom: 84),
