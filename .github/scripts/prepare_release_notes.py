@@ -57,7 +57,6 @@ MACOS_GROUP = f"macOS (v{macos_min_version()}+)"
 # are emitted. The label's first word is the badge's left half, the rest its right half.
 ASSET_CATALOG: list[tuple[str, str, str, str, str]] = [
     # Attached by windows-store-sync.yml once the Microsoft Store has signed it.
-    ("Windows", "Hiddify-Windows-Setup-x64.Msix", "MSIX x64", "0078d7", "windows"),
     ("Windows", "SALMONIFY-Windows-Setup-x64.exe", "Setup x64", "2d7d9a", "windows"),
     ("Windows", "SALMONIFY-Windows-Portable-x64.zip", "Portable x64", "67b7d1", "windows"),
     ("Android", "Hiddify-Android-universal.apk", "APK Universal", "044d29", "android"),
