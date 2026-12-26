@@ -43,7 +43,7 @@
 
 ## 📥 Прямая загрузка
 
-Файлы из [последнего релиза](https://github.com/hiddify/hiddify-app/releases/latest):
+Сборки Windows этого форка публикуются на [странице релизов SALMONIFY](https://github.com/Salmon-in-a-bucket/SEALINK/releases). Ссылки на остальные платформы ниже пока ведут на исходные сборки Hiddify:
 
 <div align=left>
 <table>
@@ -73,9 +73,8 @@
         <tr>
             <td>Windows</td>
             <td>
-                <a href="https://github.com/hiddify/hiddify-app/releases/latest/download/Hiddify-Windows-Setup-x64.exe"><img src="https://img.shields.io/badge/Setup-x64-2d7d9a.svg?logo=windows"></a><br>
-                <a href="https://github.com/hiddify/hiddify-app/releases/latest/download/Hiddify-Windows-Setup-x64.Msix"><img src="https://img.shields.io/badge/MSIX-x64-0078d7.svg?logo=windows"></a><br>
-                <a href="https://github.com/hiddify/hiddify-app/releases/latest/download/Hiddify-Windows-Portable-x64.zip"><img src="https://img.shields.io/badge/Portable-x64-67b7d1.svg?logo=windows"></a>
+                <a href="https://github.com/Salmon-in-a-bucket/SEALINK/releases/latest/download/SALMONIFY-Windows-Setup-x64.exe"><img src="https://img.shields.io/badge/Setup-x64-2d7d9a.svg?logo=windows"></a><br>
+                <a href="https://github.com/Salmon-in-a-bucket/SEALINK/releases/latest/download/SALMONIFY-Windows-Portable-x64.zip"><img src="https://img.shields.io/badge/Portable-x64-67b7d1.svg?logo=windows"></a>
             </td>
         </tr>
         <tr>
