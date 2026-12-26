@@ -321,9 +321,9 @@ windows-release: windows-zip-release windows-exe-release windows-msix-release
 windows-validate:
 	flutter build windows --release --target $(TARGET) $(BUILD_ARGS)
 
-# The portable zip unpacks to Hiddify\Hiddify.exe (windows/launcher) and Hiddify\app\ (the
-# Release tree); the app keeps its data in Hiddify\data, so a new release replaces only app\.
-WINDOWS_PORTABLE_LAUNCHER=build/windows/x64/launcher/Release/HiddifyPortableLauncher.exe
+# The portable zip unpacks to SALMONIFY\SALMONIFY.exe (launcher) and SALMONIFY\app\ (the
+# app files); settings and profiles stay in SALMONIFY\data across portable updates.
+WINDOWS_PORTABLE_LAUNCHER=build/windows/x64/launcher/Release/SALMONIFYPortableLauncher.exe
 
 windows-zip-release:
 	fastforge package \
@@ -345,13 +345,13 @@ windows-zip-release:
 	cd "$$ZIP_DIR"; \
 	$(BLUE)Extracting and Repacking...$(DONE); \
 	mkdir -p SALMONIFY/app; \
-	unzip -q "$ZIP_FILE" -d SALMONIFY/app/; \
+	unzip -q "$$ZIP_FILE" -d SALMONIFY/app/; \
 	rm "$$ZIP_FILE"; \
-	cp "$LAUNCHER" SALMONIFY/SALMONIFY.exe; \
+	cp "$$LAUNCHER" SALMONIFY/SALMONIFY.exe; \
 	if command -v 7z > /dev/null 2>&1; then \
-	  7z a -tzip -bso0 -bsp0 "$FILE_NAME.zip" SALMONIFY; \
+  7z a -tzip -bso0 -bsp0 "$$FILE_NAME.zip" SALMONIFY; \
 	else \
-	  pwsh -NoProfile -Command "Compress-Archive -Path SALMONIFY -DestinationPath '$$FILE_NAME.zip' -Force"; \
+  pwsh -NoProfile -Command "Compress-Archive -Path SALMONIFY -DestinationPath '$$FILE_NAME.zip' -Force"; \
 	fi; \
 	rm -rf SALMONIFY; \
 	$(GREEN)Successful$(DONE)
