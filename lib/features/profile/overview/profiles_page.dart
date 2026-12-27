@@ -11,6 +11,7 @@ import 'package:hiddify/features/profile/overview/profiles_update_dialog.dart';
 import 'package:hiddify/features/profile/widget/profile_tile.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 
 class ProfilesPage extends HookConsumerWidget {
   const ProfilesPage({super.key});
@@ -70,19 +71,26 @@ class ProfilesPage extends HookConsumerWidget {
         icon: const Icon(Icons.add_rounded),
       ),
       body: asyncProfiles.when(
-        data: (data) => ReorderableListView.builder(
-          padding: const EdgeInsets.all(12).copyWith(bottom: 84),
-          buildDefaultDragHandles: false,
-          // onReorderItem reports newIndex already adjusted for the dragged item's removal
-          onReorderItem: (oldIndex, newIndex) =>
-              ref.read(profilesNotifierProvider.notifier).reorder(oldIndex, newIndex),
-          itemBuilder: (context, index) => Padding(
-            // the gap a separated list would put between items, kept on the item itself
-            key: ValueKey(data[index].id),
-            padding: EdgeInsets.only(bottom: index < data.length - 1 ? 12 : 0),
-            child: ProfileTile(profile: data[index], dragIndex: index),
+        data: (data) => Center(
+          child: ConstrainedBox(
+            // On wide Windows displays, keep profile rows readable instead of
+            // stretching every tile across the entire desktop window.
+            constraints: BoxConstraints(maxWidth: PlatformUtils.isWindows ? 1080 : double.infinity),
+            child: ReorderableListView.builder(
+              padding: const EdgeInsets.all(16).copyWith(bottom: 84),
+              buildDefaultDragHandles: false,
+              // onReorderItem reports newIndex already adjusted for the dragged item's removal
+              onReorderItem: (oldIndex, newIndex) =>
+                  ref.read(profilesNotifierProvider.notifier).reorder(oldIndex, newIndex),
+              itemBuilder: (context, index) => Padding(
+                // the gap a separated list would put between items, kept on the item itself
+                key: ValueKey(data[index].id),
+                padding: EdgeInsets.only(bottom: index < data.length - 1 ? 12 : 0),
+                child: ProfileTile(profile: data[index], dragIndex: index),
+              ),
+              itemCount: data.length,
+            ),
           ),
-          itemCount: data.length,
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => Text(t.presentShortError(error)),
