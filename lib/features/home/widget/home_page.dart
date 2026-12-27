@@ -345,82 +345,102 @@ class _WindowsHomeDashboard extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(28, 28, 28, 88),
-      child: Row(
+    final profilePanel = _SalmonifyGlassPanel(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Expanded(
-            flex: 5,
-            child: _SalmonifyGlassPanel(
+          Text(profileHeading, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+          const Gap(18),
+          if (profileCard case final card?)
+            card
+          else
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: colors.surfaceContainerHigh.withValues(alpha: .72),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: colors.outlineVariant.withValues(alpha: .55)),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(profileHeading, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-                  const Gap(18),
-                  if (profileCard case final card?)
-                    card
-                  else
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(18),
-                      decoration: BoxDecoration(
-                        color: colors.surfaceContainerHigh.withValues(alpha: .72),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: colors.outlineVariant.withValues(alpha: .55)),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(emptyProfileMessage, style: theme.textTheme.bodyMedium),
-                          const Gap(12),
-                          FilledButton.icon(
-                            onPressed: onAddProfile,
-                            icon: const Icon(Icons.add_rounded),
-                            label: Text(addProfileLabel),
-                          ),
-                        ],
-                      ),
-                    ),
-                  const Gap(10),
-                  const SwitchProfileHint(),
+                  Text(emptyProfileMessage, style: theme.textTheme.bodyMedium),
                   const Gap(12),
-                  const ForwardingCard(margin: EdgeInsets.zero),
-                ],
-              ),
-            ),
-          ),
-          const Gap(22),
-          Expanded(
-            flex: 6,
-            child: _SalmonifyGlassPanel(
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 28),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.hub_rounded, size: 18, color: colors.primary),
-                      const Gap(8),
-                      Text(
-                        connectionHeading,
-                        style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-                      ),
-                    ],
+                  FilledButton.icon(
+                    onPressed: onAddProfile,
+                    icon: const Icon(Icons.add_rounded),
+                    label: Text(addProfileLabel),
                   ),
-                  const Gap(22),
-                  const ConnectionButton(),
-                  const Gap(4),
-                  const ActiveProxyDelayIndicator(),
-                  const ActiveProxyFooter(),
                 ],
               ),
             ),
-          ),
+          const Gap(10),
+          const SwitchProfileHint(),
+          const Gap(12),
+          const ForwardingCard(margin: EdgeInsets.zero),
         ],
       ),
+    );
+
+    final connectionPanel = _SalmonifyGlassPanel(
+      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 28),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.hub_rounded, size: 18, color: colors.primary),
+              const Gap(8),
+              Flexible(
+                child: Text(
+                  connectionHeading,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
+          ),
+          const Gap(22),
+          const ConnectionButton(),
+          const Gap(4),
+          const ActiveProxyDelayIndicator(),
+          const ActiveProxyFooter(),
+        ],
+      ),
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Keep both panels side by side only while each has enough room for its
+        // existing profile and connection controls. The outer scroll view handles
+        // the extra height when a compact desktop window stacks them.
+        final stacked = constraints.maxWidth < 1040;
+        final horizontalPadding = constraints.maxWidth < 560 ? 16.0 : (stacked ? 20.0 : 28.0);
+        final gap = stacked ? 16.0 : 22.0;
+
+        return Padding(
+          padding: EdgeInsets.fromLTRB(horizontalPadding, stacked ? 18 : 28, horizontalPadding, 88),
+          child: stacked
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [profilePanel, Gap(gap), connectionPanel],
+                )
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 5, child: profilePanel),
+                    Gap(gap),
+                    Expanded(flex: 6, child: connectionPanel),
+                  ],
+                ),
+        );
+      },
     );
   }
 }
