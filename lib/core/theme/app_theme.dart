@@ -134,7 +134,12 @@ class AppTheme {
       listTileTheme: PlatformUtils.isWindows
           ? ListTileThemeData(
               iconColor: scheme.onSurfaceVariant,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              tileColor: scheme.surfaceContainerLow.withValues(alpha: .58),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .22)),
+              ),
             )
           : null,
     );

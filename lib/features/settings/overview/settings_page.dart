@@ -145,8 +145,18 @@ class SettingsPage extends HookConsumerWidget {
           const Gap(8),
         ],
       ),
-      body: ListView(
-        children: [
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final contentWidth = PlatformUtils.isWindows && constraints.maxWidth > 1080
+              ? 1080.0
+              : constraints.maxWidth;
+          return Align(
+            alignment: Alignment.topCenter,
+            child: SizedBox(
+              width: contentWidth,
+              child: ListView(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                children: [
           // TipCard(message: t.settings.experimentalMsg),
           SettingsSection(
             title: t.pages.settings.general.title,
@@ -223,7 +233,11 @@ class SettingsPage extends HookConsumerWidget {
               namedLocation: context.namedLocation('about'),
             ),
           ],
-        ],
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }
