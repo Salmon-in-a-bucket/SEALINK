@@ -88,8 +88,13 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
             ? LayoutBuilder(
                 builder: (context, constraints) {
                   final width = constraints.maxWidth;
-                  // columns wide enough for a proxy's name: two on a usual window, more only when wider
-                  final crossAxisCount = PlatformUtils.isMobile && width < 600 ? 1 : max(1, (width / 420).floor());
+                  // Keep the desktop proxy grid readable on ultrawide windows, while letting
+                  // smaller windows and mobile use all available space.
+                  final contentWidth = PlatformUtils.isWindows ? min(width, 1080.0) : width;
+                  final sideInset = (width - contentWidth) / 2;
+                  // Columns are sized against the centered content, not the full monitor width.
+                  final crossAxisCount =
+                      PlatformUtils.isMobile && contentWidth < 600 ? 1 : max(1, (contentWidth / 420).floor());
                   // the proxies in use, then, folded, the ones keep top left at rest
                   final inUse = filter.apply(group.items.where((e) => !e.resting).toList(), selectedTag: group.selected);
                   final resting = filter.apply(group.items.where((e) => e.resting).toList(), selectedTag: group.selected);
@@ -98,32 +103,38 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
                       .where((e) => !(e.isGroup && (e.tagDisplay == lowestGroupTag || e.tagDisplay == balanceGroupTag)))
                       .length;
                   final groups = ref.read(proxiesOverviewNotifierProvider.notifier).groups;
-                  Widget grid(List<OutboundInfo> items) => SliverGrid.builder(
-                    itemCount: items.length,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: crossAxisCount,
-                      mainAxisExtent: 72,
+                  Widget grid(List<OutboundInfo> items) => SliverPadding(
+                    padding: EdgeInsets.symmetric(horizontal: sideInset),
+                    sliver: SliverGrid.builder(
+                      itemCount: items.length,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: crossAxisCount,
+                        mainAxisExtent: 72,
+                      ),
+                      itemBuilder: (context, index) {
+                        final proxy = items[index];
+                        return ProxyTile(
+                          proxy,
+                          // a row keeps its own proxy when the list re-sorts, so a pop plays only on arrival
+                          key: ValueKey(proxy.tag),
+                          selected: group.selected == proxy.tag,
+                          // a pick goes through hundreds of proxies, a row or two change every second:
+                          // their values change in place, nothing pops or loops
+                          quiet: group.keepTopPicking,
+                          // selecting one at rest loads it and tests it
+                          onTap: () async {
+                            await ref.read(proxiesOverviewNotifierProvider.notifier).changeProxy(group.tag, proxy.tag);
+                          },
+                        );
+                      },
                     ),
-                    itemBuilder: (context, index) {
-                      final proxy = items[index];
-                      return ProxyTile(
-                        proxy,
-                        // a row keeps its own proxy when the list re-sorts, so a pop plays only on arrival
-                        key: ValueKey(proxy.tag),
-                        selected: group.selected == proxy.tag,
-                        // a pick goes through hundreds of proxies, a row or two change every second:
-                        // their values change in place, nothing pops or loops
-                        quiet: group.keepTopPicking,
-                        // selecting one at rest loads it and tests it
-                        onTap: () async {
-                          await ref.read(proxiesOverviewNotifierProvider.notifier).changeProxy(group.tag, proxy.tag);
-                        },
-                      );
-                    },
                   );
                   // a big profile: how many of its proxies run, and what changes it
-                  final keepTop = SliverToBoxAdapter(
-                    child: KeepTopFooter(listed: listed, picking: group.keepTopPicking, proxies: group.items),
+                  final keepTop = SliverPadding(
+                    padding: EdgeInsets.symmetric(horizontal: sideInset),
+                    sliver: SliverToBoxAdapter(
+                      child: KeepTopFooter(listed: listed, picking: group.keepTopPicking, proxies: group.items),
+                    ),
                   );
                   return CustomScrollView(
                     slivers: [
