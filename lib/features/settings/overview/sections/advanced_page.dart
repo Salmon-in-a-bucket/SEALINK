@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hiddify/features/settings/widget/windows_settings_content.dart';
 
 /// The advanced menu of the settings: tools that analyse the user's network.
 class AdvancedPage extends ConsumerWidget {
@@ -12,7 +13,7 @@ class AdvancedPage extends ConsumerWidget {
     final t = ref.watch(translationsProvider).requireValue;
     return Scaffold(
       appBar: AppBar(title: Text(t.pages.settings.advanced.title)),
-      body: ListView(
+      body: WindowsSettingsContent(
         children: [
           ListTile(
             leading: const Icon(Icons.troubleshoot_rounded),

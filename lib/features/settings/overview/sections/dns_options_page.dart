@@ -4,6 +4,7 @@ import 'package:hiddify/features/settings/widget/preference_tile.dart';
 import 'package:hiddify/singbox/model/singbox_config_enum.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hiddify/features/settings/widget/windows_settings_content.dart';
 
 class DnsOptionsPage extends HookConsumerWidget {
   const DnsOptionsPage({super.key});
@@ -12,7 +13,7 @@ class DnsOptionsPage extends HookConsumerWidget {
     final t = ref.watch(translationsProvider).requireValue;
     return Scaffold(
       appBar: AppBar(title: Text(t.pages.settings.dns.title)),
-      body: ListView(
+      body: WindowsSettingsContent(
         children: [
           ValuePreferenceWidget(
             value: ref.watch(ConfigOptions.remoteDnsAddress),

@@ -12,6 +12,7 @@ import 'package:hiddify/singbox/model/singbox_config_enum.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hiddify/features/settings/widget/windows_settings_content.dart';
 
 class GeneralPage extends HookConsumerWidget {
   const GeneralPage({super.key});
@@ -21,7 +22,7 @@ class GeneralPage extends HookConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(t.pages.settings.general.title)),
-      body: ListView(
+      body: WindowsSettingsContent(
         children: [
           const LocalePrefTile(),
           const ThemeModePrefTile(),

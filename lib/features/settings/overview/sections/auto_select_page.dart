@@ -8,6 +8,7 @@ import 'package:hiddify/singbox/model/singbox_config_enum.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:humanizer/humanizer.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hiddify/features/settings/widget/windows_settings_content.dart';
 
 /// Auto select: the goal the server is picked for, and how often the servers are tested, on one
 /// page (#2522). It replaces the default proxy and balancer strategy settings of the routing page
@@ -23,7 +24,7 @@ class AutoSelectPage extends ConsumerWidget {
     final mode = ref.watch(ConfigOptions.defaultProxy);
     return Scaffold(
       appBar: AppBar(title: Text(a.title)),
-      body: ListView(
+      body: WindowsSettingsContent(
         children: [
           _Header(a.goal),
           RadioGroup<DefaultProxy>(
