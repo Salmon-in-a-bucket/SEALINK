@@ -19,6 +19,7 @@ import 'package:hiddify/features/proxy/active/ip_widget.dart';
 import 'package:hiddify/features/route_rules/notifier/rules_notifier.dart';
 import 'package:hiddify/features/route_rules/widget/rule_tile.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
+import 'package:hiddify/features/settings/widget/windows_settings_content.dart';
 import 'package:hiddify/singbox/model/singbox_config_enum.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -78,7 +79,9 @@ class RoutingOptionsPage extends HookConsumerWidget {
         ],
       ),
       // the built-in rules are always there, so the list is never empty
-      body: ReorderableListView.builder(
+      body: WindowsSettingsFrame(
+        horizontalInset: true,
+        child: ReorderableListView.builder(
         padding: const EdgeInsets.only(bottom: 56 + 16 + 16),
         buildDefaultDragHandles: false,
         header: Column(
@@ -94,6 +97,7 @@ class RoutingOptionsPage extends HookConsumerWidget {
         onReorderItem: ref.read(rulesNotifierProvider.notifier).reorder,
         itemBuilder: (context, index) => RuleTile(key: Key('$index'), index: index, rule: rules[index]),
         itemCount: rules.length,
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         tooltip: t.pages.settings.routing.routeRule.add,

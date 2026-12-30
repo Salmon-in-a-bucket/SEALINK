@@ -7,6 +7,7 @@ import 'package:hiddify/features/profile/protection/config_public_key_tile.dart'
 import 'package:hiddify/features/settings/widget/preference_tile.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hiddify/features/settings/widget/windows_settings_content.dart';
 
 /// What the app tells a provider, and what a provider needs from it: the user agent and device id
 /// of subscription requests, and the public key configs are encrypted for.
@@ -18,7 +19,7 @@ class SubscriptionPage extends ConsumerWidget {
     final t = ref.watch(translationsProvider).requireValue;
     return Scaffold(
       appBar: AppBar(title: Text(t.pages.settings.subscription.title)),
-      body: ListView(
+      body: WindowsSettingsContent(
         children: [
           // what subscription requests tell the provider: the user agent a panel picks the format
           // by, and the device id a panel limits the devices of a subscription by

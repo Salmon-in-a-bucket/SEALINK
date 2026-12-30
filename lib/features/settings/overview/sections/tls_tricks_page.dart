@@ -6,6 +6,7 @@ import 'package:hiddify/features/settings/widget/preference_tile.dart';
 import 'package:hiddify/utils/platform_utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hiddify/features/settings/widget/windows_settings_content.dart';
 
 class TlsTricksPage extends HookConsumerWidget {
   const TlsTricksPage({super.key});
@@ -43,7 +44,7 @@ class TlsTricksPage extends HookConsumerWidget {
     final spoofSni = ref.watch(ConfigOptions.tlsSpoofSni).trim();
     return Scaffold(
       appBar: AppBar(title: Text(t.pages.settings.tlsTricks.title)),
-      body: ListView(
+      body: WindowsSettingsContent(
         children: [
           SwitchListTile.adaptive(
             title: Text(t.pages.settings.tlsTricks.enable),

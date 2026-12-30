@@ -13,6 +13,7 @@ import 'package:hiddify/singbox/model/singbox_config_enum.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hiddify/features/settings/widget/windows_settings_content.dart';
 
 class InboundOptionsPage extends HookConsumerWidget with AppLogger {
   const InboundOptionsPage({super.key});
@@ -44,7 +45,7 @@ class InboundOptionsPage extends HookConsumerWidget with AppLogger {
 
     return Scaffold(
       appBar: AppBar(title: Text(text.title)),
-      body: ListView(
+      body: WindowsSettingsContent(
         children: [
           // the kill switch keeps VPN mode and strict routes
           ChoicePreferenceWidget(

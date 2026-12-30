@@ -12,6 +12,7 @@ import 'package:hiddify/features/settings/widget/warp_hop_options.dart';
 import 'package:hiddify/singbox/model/singbox_config_enum.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hiddify/features/settings/widget/windows_settings_content.dart';
 
 class ChainOptionsPage extends HookConsumerWidget {
   const ChainOptionsPage({super.key});
@@ -27,7 +28,7 @@ class ChainOptionsPage extends HookConsumerWidget {
         (chainStatus.isUnblocker() && ref.watch(ConfigOptions.unblockerMode) == ChainMode.psiphon);
     return Scaffold(
       appBar: AppBar(title: Text(t.pages.settings.chain.title)),
-      body: ListView(
+      body: WindowsSettingsContent(
         children: [
           const ChainTimeline(level: ChainTimelineLevel.app),
           ChainTimeline(
