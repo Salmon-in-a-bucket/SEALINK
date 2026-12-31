@@ -17,6 +17,7 @@ import 'package:hiddify/utils/platform_utils.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hiddify/features/settings/widget/windows_settings_content.dart';
 
 class AboutPage extends HookConsumerWidget {
   const AboutPage({super.key});
@@ -101,8 +102,10 @@ class AboutPage extends HookConsumerWidget {
           const Gap(8),
         ],
       ),
-      body: CustomScrollView(
-        slivers: [
+      body: WindowsSettingsFrame(
+        horizontalInset: true,
+        child: CustomScrollView(
+          slivers: [
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -111,15 +114,26 @@ class AboutPage extends HookConsumerWidget {
                 children: [
                   Assets.images.logo.svg(width: 64, height: 64),
                   const Gap(16),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(PlatformUtils.isWindows ? 'SALMONIFY' : t.common.appTitle, style: Theme.of(context).textTheme.titleLarge),
-                      const Gap(4),
-                      Text("${t.common.version} ${appInfo.presentVersion}"),
-                      const Gap(2),
-                      const BuildVersions(),
-                    ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          PlatformUtils.isWindows ? 'SALMONIFY' : t.common.appTitle,
+                          style: Theme.of(context).textTheme.titleLarge,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const Gap(4),
+                        Text(
+                          "${t.common.version} ${appInfo.presentVersion}",
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const Gap(2),
+                        const BuildVersions(),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -169,7 +183,8 @@ class AboutPage extends HookConsumerWidget {
               ),
             ]),
           ),
-        ],
+          ],
+        ),
       ),
     );
   }
