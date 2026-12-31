@@ -66,9 +66,11 @@ Run these checks in a disposable Windows account or virtual machine. Use non-sen
 
 Record the Windows version, display scaling, commit SHA, workflow run URL and exact reproduction steps for every failure. Redact profile links, credentials, IP addresses and personal data from logs and screenshots before sharing them.
 
-## Known release-pipeline gap
+## Current preview pipeline status
 
-The preview workflow validates the portable ZIP only. The separate general Windows release workflow on this branch still contains upstream Hiddify/MSIX packaging steps and Hiddify-named release outputs. Do not use that workflow to publish a SALMONIFY release until its installer, artifact names, signing configuration and release metadata have been reconciled and tested. The preview workflow passing does not validate the installer workflow.
+The SALMONIFY Windows check workflow builds both an unsigned portable ZIP and an unsigned Inno Setup EXE preview. The CI run associated with commit `9df153e21cff6fe358093d0ff90d08c42904e7dd` completed code generation, Flutter analysis, Flutter tests, Windows release build, portable packaging and installer compilation successfully.
+
+This confirms that the installer can be compiled and packaged in CI. It does not confirm that setup, upgrade, repair or uninstall works on a real Windows installation. Those lifecycle checks remain a separate release gate. The general upstream Windows release workflow and Microsoft Store/MSIX identity must not be treated as the SALMONIFY preview pipeline.
 
 
 
@@ -99,7 +101,7 @@ The intended end-user download is a single file: `SALMONIFY-Setup-x64.exe`. The 
 
 This means a self-contained installer, not a claim that the entire Flutter application can be reduced to one standalone executable. The installed application may consist of several files under its installation directory; the installer is the single download.
 
-The current CI preview does not produce this installer. It produces only the unsigned portable ZIP. The existing Inno Setup template also contains Hiddify-specific service names, registry file associations and user-data cleanup paths. Changing only the EXE config's display name, AppId or install directory would be unsafe: the resulting installer could still stop, remove or alter Hiddify components/data. A SALMONIFY installer therefore needs a reviewed, SALMONIFY-scoped install/upgrade/uninstall implementation before the EXE artifact can be enabled.
+The current SALMONIFY Windows check CI does produce an unsigned installer preview artifact named `SALMONIFY-Setup-x64-unsigned-preview`, in addition to the portable ZIP. Its successful compilation is not proof of safe runtime lifecycle behavior. The Inno Setup template and service integration still require real Windows validation of first install, same-directory upgrade, blocked coexistence with an independently installed Hiddify client, and uninstall. Keep the artifact labelled unsigned preview until those checks pass.
 
 The intended installer should use a unique SALMONIFY AppId and install directory so it can coexist with Hiddify. It should not claim a Microsoft Store identity or trusted publisher signature that the project does not own. Until signing is configured, any setup build must be clearly labelled unsigned preview and must not be presented as a production release.
 
@@ -150,4 +152,4 @@ The SALMONIFY Windows adaptation retains the original Hiddify logo artwork and a
 
 The Windows interface uses the supplied bio background, blurred and darkened with a forest-green overlay; panels use translucent graphite-green surfaces, rounded corners and soft mint accents. The desktop navigation rail and settings tiles use the same glass treatment.
 
-The About page links to the SALMONIFY GitHub repository, not an upstream Telegram channel. Hiddify Next remains credited as the upstream project; inherited legal and licensing references remain attributed to their original owners.
+The personal website link in the About page must point to the user's Bio site at https://salmon-in-a-bucket.github.io/. Keep the SALMONIFY GitHub repository as a separate developer/project reference where appropriate. Hiddify Next remains credited as the upstream project; inherited legal and licensing references remain attributed to their original owners.
