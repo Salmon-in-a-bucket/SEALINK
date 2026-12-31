@@ -21,10 +21,9 @@ class CustomAlertDialog extends HookConsumerWidget {
     return AlertDialog(
       title: title != null ? Text(title!) : null,
       content: SingleChildScrollView(
-        child: SizedBox(
-          width: 468,
-          // left to right for technical text; a message that starts in Persian or Arabic is a hint to
-          // read, right to left
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 468),
+          // Technical text is left-to-right by default; RTL messages retain their natural direction.
           child: SelectableText(
             message,
             textDirection: Bidi.startsWithRtl(message) ? TextDirection.rtl : TextDirection.ltr,
@@ -32,7 +31,7 @@ class CustomAlertDialog extends HookConsumerWidget {
         ),
       ),
       actions: [
-        // the title and the message together, so a report carries both
+        // The title and message together, so a report carries both.
         TextButton.icon(
           onPressed: () async {
             await Clipboard.setData(ClipboardData(text: title == null ? message : '$title\n\n$message'));
