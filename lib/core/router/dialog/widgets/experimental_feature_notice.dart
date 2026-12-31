@@ -25,8 +25,8 @@ class ExperimentalFeatureNoticeDialog extends HookConsumerWidget {
     return AlertDialog(
       title: Text(t.dialogs.experimentalNotice.title),
       content: SingleChildScrollView(
-        child: SizedBox(
-          width: 468,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 468),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
